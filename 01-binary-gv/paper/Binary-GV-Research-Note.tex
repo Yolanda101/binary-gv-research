@@ -1,0 +1,836 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\definecolor{ink}{HTML}{18394C}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdftitle={Testing the binary Gilbert--Varshamov tightness conjecture}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dist}{d_{\mathrm H}}
+\newcommand{\rate}{R_2}
+\newcommand{\gv}{g}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink} #1}\par\smallskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt minus .5pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\pagestyle{myheadings}
+\markboth{Binary Gilbert--Varshamov tightness}{Binary Gilbert--Varshamov tightness}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape Coding theory \hfill Research note, 28 November 2026}\par
+\vspace{4mm}
+{\huge\bfseries\color{ink} Testing the binary Gilbert--Varshamov\\tightness conjecture\par}
+\vspace{1mm}
+{\large Distance guarantees for binary concatenated codes\par}
+\vspace{2mm}
+\textbf{Abstract.} Does any sequence of binary codes beat $g(\delta)=1-h_2(\delta)$ by a fixed positive amount? We study the actual distances obtained by expanding outer codes into binary blocks. Exact weight enumerators certify binary codes of length 384 and dimension 78 with minimum distance at least 96, and of length 2048 and dimension 392 with minimum distance at least 512. An explicit length-64 example has dimension 16 and minimum distance 18. For linear MDS outer codes, with growing field size $q=2^m$ and growing outer length $N\le q$, we determine the expected number of low-weight binary words to relative error $o(1)$. Under independent uniform binary bases, the low-weight word count divided by its expectation converges in probability to one at fixed rates above the GV threshold. At full outer length $N=q$, the fraction of bases achieving a fixed rate above GV at the target distance is exponentially small. We also analyze fixed-field algebraic-geometric codes and a necessary distance-spectrum condition for any counterexample. The unrestricted binary conjecture remains open.
+
+\heading{1. The claim and the quantifiers}
+Let $A_2(n,d)$ be the largest cardinality of a subset of $\{0,1\}^n$ of pairwise Hamming distance at least $d$. All subsets are allowed. Write
+\[
+\rate(\delta)=\limsup_{n\to\infty}\frac{\log_2 A_2(n,\lceil\delta n\rceil)}{n},
+\qquad \gv(u)=1-h_2(u),
+\]
+where $h_2(u)=-u\log_2u-(1-u)\log_2(1-u)$, with $0\log 0=0$. The conjecture asserts $\rate(\delta)=\gv(\delta)$ for every fixed $0<\delta<1/2$. The missing direction is $\rate(\delta)\le\gv(\delta)$ \cite{current}. Refutation requires one fixed $\delta$, some $\eta>0$, and codes of unbounded lengths $n_j$ with distance at least $\lceil\delta n_j\rceil$ and cardinality at least $2^{n_j(\gv(\delta)+\eta)}$.
+
+\begin{theorem}[Finite Gilbert bound and a packing upper bound]
+Write $V_n(r)=\sum_{j=0}^{\min(n,r)}\binom nj$ for integer $r\ge0$. For $1\le d\le n$,
+\[
+\frac{2^n}{V_n(d-1)}\ \le\ A_2(n,d)\ \le\
+\frac{2^n}{V_n(\lfloor(d-1)/2\rfloor)}.
+\]
+\end{theorem}
+\begin{proof}
+Choose an inclusion-maximal $d$-separated set $C$. Its balls of radius $d-1$ cover the cube: an uncovered word could be added. Counting the covering with multiplicity gives the left bound. For any code of distance $d$, the balls of radius $\lfloor(d-1)/2\rfloor$ about its words are disjoint by the triangle inequality. Counting their union gives the right bound.
+\end{proof}
+For fixed $x\in(0,1/2)$ and $r/n\to x$, bounding the volume between $\binom nr$ and $(n+1)\binom nr$ and applying Stirling's formula gives $n^{-1}\log_2 V_n(r)\to h_2(x)$. In particular
+\[
+\gv(\delta)\le \rate(\delta)\le\gv(\delta/2).
+\]
+At $\delta=1/4$, the packing upper bound is about $0.45644$. For a sharper comparison use the mixed-qubit bound of Alrabiah and Guruswami \cite[Cor.~23]{current}. Set $s(v)=h_2((1-\sqrt{1-v})/2)$. Evaluating their formula at the admissible parameter $r=4/17$ gives
+\[
+  1-h_2(1/4)\ \le\ R_2(1/4)\ \le\ s(81/289)-s(9/578).
+\]
+The endpoints are approximately $0.188722$ and $0.350379$. This explicit upper estimate applies to all binary codes. The product-distance estimate in Section 7 applies to a restricted construction.
+
+\newpage
+\heading{2. What the random linear ensemble proves}
+Choose a $k\times n$ matrix $G$ over $\F_2$ with independent uniform entries, $k=\lfloor Rn\rfloor$, $0<R<1$. Give each message $u$ the word $uG$. For $d=\lceil\delta n\rceil$ let $Z$ count nonzero messages with word weight strictly less than $d$. Distance $d$ and injectivity hold simultaneously precisely when $Z=0$.
+
+\begin{theorem}[Typical random linear codes]
+For fixed $0<\delta<1/2$, $\Prb(Z=0)\to1$ if $R\le\gv(\delta)$, and $\Prb(Z=0)\to0$ if $R>\gv(\delta)$.
+\end{theorem}
+\begin{proof}
+For every nonzero message $u$, $uG$ is uniform on the binary cube. Distinct nonzero $u,v$ in $\F_2^k$ are linearly independent. Hence each column of $G$ gives a uniform pair of inner products with $u,v$, and across columns these pairs are independent. Thus $uG$ and $vG$ are independent, even though the entire family of words need not be jointly independent. With $p_n=2^{-n}V_n(d-1)$ we have exactly
+\[
+\E Z=(2^k-1)p_n,\qquad
+\operatorname{Var}(Z)=(2^k-1)p_n(1-p_n).
+\]
+Set $g=\gv(\delta)$ and $j=d-1$. The ratio of consecutive binomial coefficients, going down from $j$, is at most $j/(n-j+1)$, bounded away from one. Thus $V_n(j)=\Theta_\delta(\binom nj)=\Theta_\delta(2^{nh_2(\delta)}/\sqrt n)$ by Stirling, since $j=n\delta+O(1)$. For $k\to\infty$, the mean $\mu=\E Z$ has order $2^{k-ng}/\sqrt n$. Markov and the second-moment inequality give
+\[
+ \frac{\mu}{1-p_n+\mu}\le\Prb(Z>0)\le\min(1,\mu).
+\]
+The lower bound follows from $(\E Z)^2\le\Prb(Z>0)\E Z^2$. The success probability therefore tends to one or zero as $k-ng-\tfrac12\log_2 n$ tends to $-\infty$ or $+\infty$, respectively. At $k=\lfloor ng\rfloor$ the failure probability is $\Theta_\delta(n^{-1/2})$.
+\end{proof}
+These statements concern the fraction of successful matrices in the ensemble \cite{barg,distribution}. A single exceptional code could still refute tightness.
+
+\heading{3. A collision inequality for every binary inner code}
+Fix a set $C\subseteq\{0,1\}^m$ of $q\ge2$ words with minimum distance $d$. For independent uniform $X,Y\in C$, and $0<z<1$, set
+\[
+b(z)=\left(\frac{1+z}{2}\right)^m,\quad
+K(z)=\E z^{\dist(X,Y)},\quad
+M(z)=\frac{1+(q-1)z^d}{q}.
+\]
+\begin{lemma}[Projection collision]\label{lem:collision}
+$b(z)\le K(z)\le M(z)$. The first inequality is strict if $C$ is a proper subset of the cube. If $C$ is the whole cube and $m\ge2$, the second inequality is strict.
+\end{lemma}
+\begin{proof}
+Retain each coordinate independently with probability $1-z$, obtaining a set $T$. For fixed $X,Y$, the two projections agree with probability $z^{\dist(X,Y)}$. For fixed $T$, let $p_u=\Prb(X|_T=u)$. Their collision probability is $\sum_u p_u^2\ge2^{-|T|}$ by Cauchy--Schwarz. Averaging gives $K(z)\ge\E 2^{-|T|}=b(z)$. If $C$ is proper, $T=[m]$ has positive probability and yields $1/q>2^{-m}$. Finally $\Prb(X=Y)=1/q$ and on its complement $\dist(X,Y)\ge d$. This gives $K(z)\le M(z)$. In the whole cube with $m\ge2$, $d=1$ and some pairs have distance 2.
+\end{proof}
+
+\newpage
+\heading{4. Testing a counterexample built by concatenation}
+Map each of $q$ symbols to a distinct binary word of length $m$ and minimum distance $d$. If an outer code has length $N$, size $L$, and relative distance at least $p$, the binary code has length $mN$, size $L$, and relative distance at least $x=pd/m$. Using just the ordinary $q$-ary GV bound on the outer code certifies the following binary rate, in bits per transmitted bit:
+\[
+F(p)=\frac{\log_2q-h_2(p)-p\log_2(q-1)}{m}.
+\]
+This is the achievable lower-bound expression; a particular outer or concatenated code can perform better.
+
+\begin{theorem}[Limit of the ordinary outer GV guarantee]\label{thm:outer}
+If $0<p<1-1/q$ and $x=pd/m<1/2$, then $F(p)\le \gv(x)$. The inequality is strict for every $m\ge2$.
+\end{theorem}
+\begin{proof}
+Work with logarithms base 2. Lemma~\ref{lem:collision} implies for $0<z\le1$
+\[
+pd\log_2z-\log_2 M(z)
+\ \le\ pd\log_2z-\log_2 b(z).
+\]
+On the left put $w=z^d$. Maximizing $p\log_2 w-\log_2((1+(q-1)w)/q)$ gives $w_*={p}/{((q-1)(1-p))}$ and maximum $mF(p)$. Indeed the derivative with respect to $\ln w$ has the sign of $p-(q-1)w/(1+(q-1)w)$. On the right, maximizing $m[x\log_2z-\log_2((1+z)/2)]$ gives $z=x/(1-x)$ and maximum $m\gv(x)$. Both maxima are interior. For $m\ge2$, $M(w_*^{1/d})> b(w_*^{1/d})$ by Lemma~\ref{lem:collision}. Evaluating both sides at the left maximizer and then taking the right supremum proves strictness. For $m=1$ a two-word binary encoding gives equality.
+\end{proof}
+In fact, writing $z_*=w_*^{1/d}$ yields a computable shortfall
+\[
+\gv(x)-F(p)\ \ge\ \frac{1}{m}\log_2\!\left(\frac{M(z_*)}{b(z_*)}\right).
+\]
+This result holds for nonlinear inner codes as well. It explains why optimizing a short inner code against this outer GV formula cannot certify even a small positive asymptotic gain. The estimate concerns each finite inner code; it asserts no uniform positive shortfall over all inner lengths.
+
+\heading{Can a stronger outer code cross the curve?}
+Suppose an outer bound takes the affine form $R_{\rm out}\ge a-p$, in base-$q$ symbols. Write $k=\log_2 q$. The resulting straight line for a binary relative distance $x$ is $L(x)=ka/m-(k/d)x$. For $k/d>0$, differentiation of $h_2$ gives
+\begin{align}
+\max_{0\le x\le1/2}\{L(x)-\gv(x)\}
+  &=ka/m-1+\log_2(1+2^{-k/d}), \label{eq:line}\\
+x_*&=(1+2^{k/d})^{-1}. \nonumber
+\end{align}
+A negative right-hand side rules out the whole line, including its physically admissible distance interval. A positive value would still require $x_*$ or another improving point to lie in that interval.
+
+\newpage
+\heading{5. The 64-symbol TVZ line and arbitrary binary inner codes}
+The standard TVZ asymptotic outer guarantee on a square field is $R_{\rm out}\ge 1-p-1/(\sqrt q-1)$ \cite{ag}. The choice $q=64$ is the first square power of two greater than 49, the classical large-alphabet benchmark \cite{fortytwo}. We allow an arbitrary set of 64 binary inner words, without a linearity condition.
+
+\begin{theorem}[All 64-word inner codes]
+Let $m,d$ be the length and minimum distance of any 64-word binary code. The straight line $L(x)=36/(7m)-(6/d)x$ obtained from the standard 64-ary TVZ guarantee and the product distance lies strictly below $\gv(x)$ for all $0\le x\le1/2$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:line} it suffices to prove $36/(7m)<B_d$, where $B_d=1-\log_2(1+2^{-6/d})$. Put $y=3\ln(2)/d$. The identity $1+e^{-2y}=2e^{-y}\cosh y$ and $\ln\cosh y\le y^2/2$ give
+\[
+B_d\ \ge\ \frac3d-\frac{9\ln2}{2d^2}\
+>\ \frac3d-\frac{63}{20d^2}.
+\]
+Here $\tanh y\le y$ proves the hyperbolic bound by integration, and $\ln2<7/10$. In each coordinate at most $32^2$ unordered pairs of codewords differ. Summing distances over the $\binom{64}{2}$ pairs gives $m\ge63d/32$. For $d\ge9$ we obtain
+\[
+\frac{36}{7m}\le\frac{128}{49d}
+< \frac3d-\frac{63}{20d^2}.
+\]
+The last inequality is equivalent to $380d>3087$.
+
+For $3\le d\le8$ the following table gives sufficient lower bounds on $m$ and the resulting strict rational margins. Set $D(d,M)=3/d-63/(20d^2)-36/(7M)$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$d$ &3&4&5&6&7&8\\
+$M\le m$ &8&10&11&13&15&16\\
+$D(d,M)$ & $1/140$ & $87/2240$ & $249/38500$ & $123/7280$ & $3/140$ & $39/8960$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $d=3$, deletion of $d-1$ fixed coordinates preserves all 64 distinct words, so $m\ge6+d-1$. For $d=8$ use $m\ge63d/32$. In the remaining four cases apply the packing bound of Theorem 1 at $m=M-1$; appending zeros would embed any shorter code into that length. The ball counts times 64 at these lengths are respectively $640,\ 3584,\ 5056,\ 30080$, each greater than $2^{M-1}$.
+
+For $d=1,2$ the same deletion argument gives $m\ge6,7$, respectively. Since $\ln 2>2/3$ and $\ln(1+u)\le u$,
+$\log_2(1+2^{-6/d})\le(3/2)2^{-6/d}$. Thus
+$36/(7m)+\log_2(1+2^{-6/d})$ is at most $6/7+3/128$ or $36/49+3/16$, both strictly below 1. This exhausts all $d$.
+\end{proof}
+The theorem rules out the parameter guarantee from this particular outer line even after optimizing over every binary inner code. More detailed distance information, different outer bounds, and binary constructions without this concatenation remain possible.
+
+\newpage
+\heading{6. The TVZ line over every square field}
+\begin{theorem}[All square field sizes]\label{thm:all-tvz}
+Let $q=s^2$ with $s\ge2$ a prime power, $k=\log_2q$, and
+$a=1-1/(s-1)$. For any set of $q$ distinct binary words of length $m$
+and minimum distance $d$, the standard TVZ line combined with the
+product-distance guarantee satisfies
+\[
+ \frac{ka}{m}-\frac{k}{d}x < 1-h_2(x)\qquad(0\le x\le1/2).
+\]
+\end{theorem}
+\begin{proof}
+Write $r=\log_2s$, $t=k/d$ and $B(t)=1-\log_2(1+2^{-t})$. By
+\eqref{eq:line} it suffices to prove $ka/m<B(t)$. For $s=2$ this
+follows from $a=0$ and $t>0$. Take $s\ge3$ below.
+
+\emph{Three analytic inequalities.} We use
+\[
+ B(t)\ge\frac{2t}{4+t}\quad(0\le t\le2),\qquad
+ B(t)\ge\frac{t}{1+t}\quad(t\ge2),\qquad
+ B(t)\ge\frac{t}{2+2t/5}\quad(0\le t\le5/8).
+\]
+For the first, the derivative of $B(t)-2t/(4+t)$ has the sign of
+$S(t)=(4+t)^2-8(1+2^t)$. We have $S(0)=0$, $S'(0)>0$, and
+$S''(t)=2-8(\ln2)^2 2^t<0$ for $t\ge0$. Thus $S$ can change
+sign at most once on $(0,2]$, from positive to negative, and the
+minimum of the difference occurs at an endpoint. It vanishes at $0$
+and is positive at $2$ since $(5/4)^3<2$.
+For the second inequality set $u=2^{-t}$.
+The derivative of $(1+t)\ln(1+u)$ is
+$\ln(1+u)-(1+t)(\ln2)u/(1+u)<0$ for $t\ge2$, since
+$\ln(1+u)\le u$ and $(1+t)\ln2>1+u$. At $t=2$ the expression
+is less than $\ln2$, again by $(5/4)^3<2$.
+For the third, $\ln\cosh y\le y^2/2$ (integrate $\tanh y\le y$)
+gives $B(t)\ge(t/2)(1-t\ln2/4)$. Since $\ln2<7/10$ and
+$(1-7t/40)(1+t/5)=1+t(1/40-7t/200)\ge1$ up to $5/8$,
+the claimed inequality follows.
+
+\emph{Shortening.} Fix $h$ coordinates. Some fiber has
+$M\ge q/2^h$ words. Each remaining coordinate separates at most
+$M^2/4$ unordered pairs, so
+\[
+ m\ge h+2d(1-1/M)\ge h+2d(1-2^h/s^2). \tag{*}
+\]
+We use $h$ only at the integers adjacent to $r$, which are at most $m$.
+For a bound valid when $r$ is nonintegral, set $j=\lfloor r\rfloor$,
+$e=r-j$, and average (*) at $j,j+1$ with weights $1-p,p$, where
+$p=2^e-1$. The weighted mean of $2^h$ is $s$.
+The mean of $h$ is $r-(1+e-2^e)\ge r-1/8$.
+Indeed $1+e-2^e\le e(1-e)/2$ on $[0,1]$:
+the difference of the left side and the right side vanishes at both
+endpoints and has second derivative $1-(\ln2)^2 2^e>0$.
+It follows that
+\[
+ m\ge r-1/8+2d(1-1/s).
+\]
+
+\emph{Case $t\le2$.} If $3\le s\le32$, then
+$r\ge(s-1)/8$ by concavity of $\log_2 s$ and the endpoint values on
+$[2,32]$. Hence $r-1/8\ge ar$ and $1-1/s>a$. Thus
+$m>a(r+2d)$, giving $ka/m<2t/(4+t)\le B(t)$.
+If $s\ge32$ and $d\le s/2$, apply (*) with
+$h=\lceil r\rceil=r+v$. Convexity gives $2^v-1\le v$ for
+$0\le v\le1$, so $v-(2d/s)(2^v-1)\ge0$. Consequently
+$m\ge r+2d(1-1/s)>a(r+2d)$, giving the same conclusion.
+If $s\ge32$ and $d>s/2$, we have $t<4\log_2s/s\le5/8$
+since $(\ln s)/s$ decreases for $s\ge32$. Use (*) with
+$h=\lfloor r\rfloor\ge(4/5)r$, since $r\ge5$. Then
+$m\ge(4/5)r+2d(1-1/s)>a((4/5)r+2d)$, and
+$ka/m<t/(2+2t/5)\le B(t)$.
+
+\emph{Case $t\ge2$, $d\ge3$.} Here $k=td\ge6$, so $s\ge8$. Set $K=\lceil k\rceil$.
+Were $m<k+d$, one could append zeros to length $K+d-1$, then
+delete $d-3$ coordinates to obtain $q$ distinct words of length $K+2$
+and distance at least $3$. Their disjoint radius-one balls would
+give $q(K+3)\le2^{K+2}$. But $q>2^{K-1}$ and $K+3\ge9$.
+Thus $m\ge k+d>a(k+d)$, and $ka/m<t/(1+t)\le B(t)$.
+
+\emph{The two smallest distances.} For $d=1$, $m\ge k$ and
+$\log_2(1+s^{-2})<3/(2s^2)<1/(s-1)$, using $\ln2>2/3$.
+For $d=2$, puncturing once gives $m\ge k+1$.
+When $s=3$, $\log_2(1+1/s)<3/(2s)=1/(s-1)$ already suffices.
+For $s\ge4$, $2s>k+3$ since $2s-2\log_2s$ increases from $4$ at
+$s=4$. Thus
+\[
+ (k+1)\log_2(1+s^{-1})<(k+1)\frac{3}{2s}
+ <1+\frac{k}{s}<1+\frac{k}{s-1}.
+\]
+Dividing by $k+1$ proves $\log_2(1+s^{-1})<1-ka/(k+1)$,
+as required.
+\end{proof}
+\newpage
+\heading{7. Growing inner alphabets and arbitrary outer codes}
+Let $C_j\subseteq\{0,1\}^{m_j}$ have $q_j\ge2$ words and minimum distance
+$d_j$. Let an outer code over $q_j$ symbols have length $N_j$, size
+$L_j\ge2$ and relative minimum distance $p_j$. Write $D_j=d_j/m_j$.
+Concatenation gives $L_j$ binary words of length $m_jN_j$ and certifies
+relative distance $p_jD_j$.
+
+\begin{theorem}[A bound using only the product distance]
+Suppose $q_j\to\infty$, $N_j\to\infty$ and
+$\liminf_j p_jD_j\ge x$ for some fixed $0<x<1/2$. Then
+\[
+  \limsup_j\frac{\log_2 L_j}{m_jN_j}
+  \;\le\;(1-\sqrt{2x})^2\;<\;1-h_2(x).
+\]
+Both the inner and outer codes may be nonlinear.
+\end{theorem}
+\begin{proof}
+Suppress $j$. Set $k=\log_2q$, $r=k/m$, and $s=\lfloor k-\log_2k\rfloor$.
+Fix any $s$ coordinate positions. Their most frequent pattern selects
+$Q\ge q/2^s\ge k$ inner words. Deleting the fixed coordinates preserves
+their pairwise distances. Each remaining coordinate contributes at most
+$Q^2/4$ to the sum of distances over unordered pairs. Therefore
+$d\binom Q2\le(m-s)Q^2/4$, and
+\[
+ r+2D\le 1+\frac{k-s}{m}+\frac{2D}{Q}
+ \le 1+\frac{1+\log_2k}{m}+\frac2k .
+\]
+The error tends to zero since $m\ge k\to\infty$.
+Deleting $pN-1$ fixed outer positions preserves all $L$ words, so
+$\log_2 L/(mN)\le r(1-p+1/N)$.
+
+Along a subsequence attaining the rate limsup, pass to a further subsequence
+on which $D,p,r$ converge, with limits denoted by the same letters.
+Then $pD\ge x$, $r\le1-2D$, and $x\le D\le1/2$. The rate limsup is at most
+\[
+ (1-2D)(1-x/D)=1+2x-2D-x/D\le(1-\sqrt{2x})^2
+\]
+by the arithmetic--geometric mean inequality.
+
+To compare with GV, put $t=1-2x$ and
+$f(t)=\sqrt{1-t^2}-h_2((1-t)/2)$. Its endpoint values are zero.
+For $0<t<1$ the sign of $f'(t)$ is that of
+$\operatorname{arctanh}(t)\sqrt{1-t^2}/t-\ln 2$. With $t=\tanh u$ the
+first term becomes $u/\sinh u$, which decreases strictly from $1$ to $0$
+since $(u\cosh u-\sinh u)'=u\sinh u>0$. Thus $f(t)>0$ in the interior,
+giving $h_2(x)<2\sqrt{x(1-x)}$. Finally
+$\sqrt{x}+\sqrt{1-x}<\sqrt2$ for $0<x<1/2$, so
+$2\sqrt{x(1-x)}<2\sqrt{2x}-2x$. This proves the strict comparison.
+\end{proof}
+If the actual concatenated distance exceeds the product guarantee, a family
+can meet an intended distance $x$ even when $\liminf_j p_jD_j<x$. For example, at $x=1/4$ the product-distance rate ceiling is $(1-1/\sqrt{2})^2\approx0.08579$, while binary GV gives $1-h_2(1/4)\approx0.18872$.
+
+\newpage
+\heading{8. Fixed compositions and the full inner distance matrix}
+Suppose the outer words all have a prescribed composition. We can build a graph of forbidden pairs using their \emph{actual} binary distances and apply the average-degree independent-set bound. This removes the minimum-distance relaxation used in Section 4. We evaluate the exponent that this procedure certifies, in the spirit of constrained GV bounds \cite{constrained}.
+
+Let $C=\{c_1,\ldots,c_q\}\subseteq\{0,1\}^m$ have distinct words, write $d_{ij}=\dist(c_i,c_j)$, and fix a rational distribution $P$ with $P_i>0$ for all $i$. For every $N$ with integral $NP_i$, let $T_P$ consist of the length-$N$ symbol sequences with exactly $NP_i$ occurrences of $i$. Two independent uniform elements of $T_P$ give binary strings of length $mN$. Write $p_N$ for the probability that their binary distance is strictly below $\lceil mN\delta\rceil$. In the graph joining distinct pairs at such distances, the average degree plus one equals $|T_P|p_N$, including self-pairs. The independent-set bound therefore guarantees a binary code of size at least $1/p_N$. Indeed, keep each vertex that occurs before all its neighbors in a uniformly random ordering. The selected set is independent, and its expected size is $\sum_v (1+\deg v)^{-1}\ge |T_P|/(1+\overline{\deg})$.
+
+\begin{theorem}[Fixed-composition average-ball guarantee]\label{thm:fixed-composition}
+For $0<\delta<1/2$, let $\mathcal C(P)$ be the probability matrices with both marginals $P$. With $D$ denoting relative entropy in nats, put
+\[
+ I_P(\delta)=\min_{Q\in\mathcal C(P),\ \sum_{ij}Q_{ij}d_{ij}\le m\delta}
+              D(Q\Vert P\otimes P).
+\]
+Along all admissible $N$, the rate certified by the graph bound satisfies
+\[
+ \lim_{N\to\infty}\frac{-\log_2 p_N}{mN}
+    =\frac{I_P(\delta)}{m\ln 2}\ \le\ 1-h_2(\delta).
+\]
+Equality in the inequality holds exactly when $C=\{0,1\}^m$ and $P$ is uniform on the cube.
+\end{theorem}
+
+\begin{proof}
+A pair with joint frequency matrix $Q$ has distance $N\sum_{ij}Q_{ij}d_{ij}$. Its joint type has probability
+\[
+ \frac{N!/\prod_{ij}(NQ_{ij})!}{\big(N!/\prod_i(NP_i)!\big)^2}
+ =\exp\{-ND(Q\Vert P\otimes P)+O_q(\log(N+1))\}.
+\]
+There are at most $(N+1)^{q^2}$ joint types. These estimates give
+$\liminf -N^{-1}\ln p_N\ge I_P(\delta)$.
+
+For the reverse inequality, choose $Q_0=(1-s)\operatorname{diag}(P)+s P\otimes P$ with $s>0$ small enough that its mean distance is strictly below $m\delta$. Mix any minimizer with an arbitrarily small positive fraction of $Q_0$. The resulting matrix $Q'$ has the same marginals and strict distance slack. Round each $NQ'_{ij}$ down. Its row and column deficits are nonnegative integers of equal total, smaller than $q^2$. Pair the deficit units in any order to fill the table. The normalized table converges to $Q'$ along all admissible $N$ and eventually has distance below $mN\delta$, equivalently below $\lceil mN\delta\rceil$ for integer distances. Continuity of relative entropy and a vanishing mixing fraction now give $\limsup -N^{-1}\ln p_N\le I_P(\delta)$.
+
+\newpage
+To compare $I_P$ with binary GV, use natural logarithms and write $\mathbb E_P u=\sum_iP_i u_i$. The marginal constraints have multipliers $u,v\in\mathbb R^q$, and the distance constraint has multiplier $\lambda\ge0$. The strictly positive matrix $Q_0$ satisfies the distance inequality strictly. Slater's condition thus gives an attained dual optimum (one may remove redundant marginal equations). Minimizing the relative-entropy Lagrangian on the probability simplex gives the Gibbs variational formula
+\[
+ I_P(\delta)=\max_{\lambda\ge0,\,u,v}\left\{
+ \mathbb E_P(u+v)-\lambda m\delta
+ -\ln\sum_{ij}P_iP_j e^{u_i+v_j-\lambda d_{ij}}\right\}.
+\]
+Set $f=(u+v)/2$. Symmetry of $d_{ij}$ and the arithmetic--geometric mean inequality, applied to the summands for $(i,j)$ and $(j,i)$, show that substituting $(f,f)$ can only decrease the sum inside the logarithm. The linear term stays fixed, so a symmetric optimum exists.
+
+Put $w_i=P_i e^{f_i}$, $W=\sum_iw_i$, and $z=e^{-\lambda}$. The projection proof of Lemma~\ref{lem:collision} applies to any law on the inner words: conditioned on a retained set $T$, the collision probability of independent samples is at least $2^{-|T|}$. Apply this to the law $w_i/W$ to get
+\[
+ \sum_{ij}w_iw_j z^{d_{ij}}\ \ge\ W^2\left(\frac{1+z}{2}\right)^m.
+\]
+For $0<z<1$, equality requires that law to be uniform on the entire cube: all coordinates are retained with positive probability, and equality on that event requires all $2^m$ point masses to coincide. The uniform law also gives equality for every $T$.
+
+Since $\mathbb E_P f\le\ln W$ by Jensen's inequality, the dual expression is at most
+\[
+ \max_{\lambda\ge0}\left\{-\lambda m\delta
+       -m\ln\left(\frac{1+e^{-\lambda}}2\right)\right\}
+ =m\ln 2\,[1-h_2(\delta)].
+\]
+The maximizer is uniquely $\lambda=\ln((1-\delta)/\delta)>0$. Equality requires equality in Jensen's inequality, so $f$ is constant on the support of $P$. The normalized weights then equal $P$, and equality in the collision bound forces $P$ to be uniform on the entire cube. Conversely, for this $P$, taking $u=v=0$ and the displayed $\lambda$ attains the binary exponent.
+\end{proof}
+This comparison concerns the $1/p_N$ certificate. The maximum independent set, and hence the best code in the same type class, can be larger than that guarantee.
+
+\newpage
+\heading{9. Binary images with measured and certified distances}
+A $q$-ary linear Reed--Solomon (RS) code evaluates polynomials of degree below $K$ at $N$ distinct elements of $\F_q$. For $q=2^m$, multiply the value at each coordinate by an independently chosen nonzero field element and expand it in a binary basis. This gives binary length $n=mN$ and dimension $k=mK$. The following calculations use the actual binary weights. Retter derived an average binary weight enumerator for a class of generalized RS codes and used it to establish asymptotic goodness \cite{retter}. El-Khamy and McEliece developed partition weight enumerators for MDS codes \cite{mdsspectrum}. Here the enumerator gives exact finite first moments. Section 11 studies concentration under independent binary basis changes.
+
+For a prescribed outer support of size $w\ge N-K+1$ let $j=K-N+w$. The number of words with exactly that support is
+\[
+ L_w=\sum_{t=0}^{j-1}(-1)^t\binom wt(q^{j-t}-1).
+\]
+Indeed, imposing the $N-w$ required zeros leaves a $j$-dimensional polynomial space. Inclusion--exclusion on the remaining $w$ positions counts nonzero words with no additional zero. For $D=\lceil n/4\rceil$ the mean number $\mu$ of nonzero words of weight below $D$ is
+\[
+ \sum_{w=N-K+1}^{N}\binom Nw L_w\,
+ \frac{\sum_{v=0}^{D-1}[z^v]\big((1+z)^m-1\big)^w}{(q-1)^w}.
+\]
+Each active symbol is uniform on the nonzero binary blocks. If $\mu<1$, at least one choice of multipliers has minimum distance at least $D$. For comparison, the mean for a uniform binary $k$-dimensional subspace is $\mu_{\rm lin}=(2^k-1)(V_n(D-1)-1)/(2^n-1)$.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$q=N$ & $n$ & $k$ & $D$ & $k/n$ & $\mu$ & $\mu_{\rm lin}$\\
+\midrule
+16 & 64 & 16 & 16 & 0.250000 & 0.06170153 & 0.79836612\\
+64 & 384 & 78 & 96 & 0.203125 & 0.84048172 & 1.06932041\\
+256 & 2048 & 392 & 512 & 0.19140625 & 0.458472449 & 0.458472451\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program tests $\mu<1$ in exact rational arithmetic. These are finite existence results within the scaled RS family. At length 2048 the unrestricted random-subspace bound already certifies dimension 393.
+
+\textbf{An explicit witness.} For $q=16$, represent field elements by their four polynomial-basis coefficients modulo $X^4+X+1$, with the constant coefficient as the least significant bit. Evaluate at the elements numbered $0,\ldots,15$. Take the coordinate multipliers, in that order, to be
+\[
+ (15,1,1,8,9,13,7,13,3,8,5,2,6,13,13,7).
+\]
+Enumeration of all $65{,}535$ nonzero messages gives minimum binary weight 18, attained once. Thus this specific $[64,16,18]_2$ code has a larger distance than the product estimate $13$. The companion \texttt{GVWeightSpectrum.py} reproduces the enumeration and table.
+\newpage
+\heading{10. The first moment for independently scaled MDS outer codes}
+Let $q=2^m$, and let $C$ be an $[N,K]$ linear MDS code over
+$\mathbb F_q$, with $N\le q$. Expand field symbols using a fixed binary
+basis after multiplying each coordinate by an independent uniform element
+of $\mathbb F_q^\times$. Write $B$ for the resulting random binary code of
+length $n=mN$ and dimension $mK$. Set $D=\lceil\delta n\rceil$ and put
+$\mu=\E[|\{y\in B:0<\operatorname{wt}(y)<D\}|]$.
+
+\begin{theorem}[Relative first moment]\label{thm:mdsmean}
+Suppose $m,N\to\infty$, $N\le 2^m$, $K/N\to R\in(0,1)$ and
+$0<\delta<1/2$ is fixed. Then
+\[
+  \mu=(1+o(1))\,2^{mK-n}V_n(D-1).
+\]
+In particular, $n^{-1}\log_2\mu\to R-(1-h_2(\delta))$.
+\end{theorem}
+\begin{proof}
+Fix a nonzero binary target $y$ with exactly $t$ zero blocks. For $t\ge K$,
+no nonzero MDS word has this many zeros. For $t<K$, the subspace of
+outer words vanishing on these $t$ positions has dimension $K-t$.
+A uniform word from this subspace is uniform and independent on any
+$K-t$ or fewer of the remaining positions. Indeed, any $K$ coordinates
+of an MDS code form an information set. If $P_t$ is the probability
+that all $N-t$ remaining symbols are nonzero, then
+\[
+  \Prb(y\in B)=\frac{q^{K-t}P_t}{(q-1)^{N-t}}
+      =q^{K-N}\frac{P_t}{(1-1/q)^{N-t}} .
+\]
+The scaling acts injectively and a prescribed nonzero symbol has
+probability $1/(q-1)$ of mapping to a particular nonzero target.
+
+For $t\le K/2$ take $l=\lfloor K/2\rfloor$. Inclusion--exclusion truncated
+at orders $l-1,l$ bounds $P_t$ between the two corresponding partial
+sums for independent coordinates. Their difference is
+$\binom{N-t}{l}q^{-l}\le1/l!$, so $P_t=(1-1/q)^{N-t}+O(1/l!)$.
+Since $(1-1/q)^{N-t}\ge(1-1/q)^q\ge1/4$, the ratio tends to one
+uniformly on $t\le K/2$ and stays at most four for every nonzero target.
+
+Draw $y$ uniformly from the ball of radius $D-1$ in the binary cube.
+The proportion with weight below $\delta n/2$ tends to zero exponentially,
+by the binomial entropy estimate. At weight $w\ge\delta n/2$, a fixed
+block is all zero with probability $\binom{n-w}{m}/\binom{n}{m}
+\le(1-\delta/2)^m$. Thus $\E[t/N]\to0$ and $\Prb(t>K/2)\to0$.
+Omitting the single zero target has vanishing relative effect.
+Summing the target probabilities over the ball proves the result.
+\end{proof}
+The volume estimate of Section 2 also gives
+\[
+ \log_2\mu=mK-n g(\delta)-\tfrac12\log_2 n+O_\delta(1).
+\]
+This quantifies the finite advantage of the $\mu<1$ certificate. The permitted dimensions $mK$ usually move in increments of $m$. Below GV this estimate certifies successful scalings with probability
+tending to one. Above GV the expectation diverges, and the frequencies
+of individual successful scalings require more than this first moment.
+\newpage
+\heading{11. A two-sided threshold for independent random binary bases}
+In this section each outer coordinate uses an independent uniform element of
+$\operatorname{GL}_m(\mathbb F_2)$ after binary expansion. Each nonzero
+symbol is still uniform over nonzero $m$-bit blocks, so the relative first
+moment above is unchanged. A pair of distinct nonzero blocks is now uniform
+over all ordered pairs of distinct nonzero blocks. This last fact uses the
+larger group of binary basis changes.
+
+\begin{theorem}[A typical minimum-distance threshold]
+Under the hypotheses of Theorem~\ref{thm:mdsmean}, use independent random
+binary bases and take $D=\lceil n\delta\rceil$ for any fixed
+$0<\delta<1/2$. Let $Z$ count the nonzero words of binary weight less than $D$.
+For $R<1-h_2(\delta)$ we have
+$\Prb(Z=0)\to1$. For $R>1-h_2(\delta)$ we have $Z/\E Z\to1$ in probability,
+and in particular $\Prb(Z=0)\to0$.
+\end{theorem}
+\begin{proof}
+Write $Q=q^{K-N}$. Fix two ordered distinct nonzero binary targets $x,y$.
+Classify block positions by $(x_i,y_i)$: both zero ($0$), only $x_i$ zero
+($1$), only $y_i$ zero ($2$), equal nonzero ($3$), and distinct nonzero ($4$).
+Let $t_j$ denote their counts, and let $t=N-t_4$. For two independent uniform
+outer messages $f,g$, let $P$ be the probability of their coordinate pairs
+having the specified types, and $P_*$ the corresponding probability for a
+pair of independent uniform words in the ambient $q$-ary space. Transitivity
+of $\operatorname{GL}_m(\mathbb F_2)$ on each type and injectivity give
+\[
+   \Prb(x,y\in B)=Q^2 P/P_* .
+\]
+Indeed, within each type all individual target pairs have equal probability
+under both models, and the message-pair and ambient-pair counts differ by
+the factor $Q^2$.
+
+When $t\le K/2$, the specified types at the $t$ exceptional positions have
+the same probability in both models. Conditional on any fixed values there,
+pairs on the remaining positions are $(K-t)$-wise independent and uniform
+by the MDS property. At an individual remaining position the probability of
+not having type 4 is $p=1-(1-1/q)(1-2/q)\le3/q$. Bonferroni bounds of orders
+$l-1,l$ with $l=\lfloor K/2\rfloor$ show that the conditional probability of
+only type 4 differs from $(1-p)^{N-t}$ by at most $3^l/l!$.
+The independent probability is bounded away from zero for $N\le q$ and
+$q\to\infty$. Thus $P/P_*=1+o(1)$ uniformly over such typical targets.
+
+For arbitrary targets, if $t_0+t_j\ge K$ for $1\le j\le3$, the relevant
+one of $f,g,f-g$ would vanish identically, which is impossible for the
+distinct nonzero targets. Otherwise, imposing both zeros at the $t_0$
+common positions leaves two independent spaces of dimension $K-t_0$.
+Of $f,g,f-g$, any two are independent uniform words of the resulting
+shortened MDS code. Imposing zeros for the two largest of
+$t_1,t_2,t_3$ therefore costs their total number of independent scalar
+constraints. Ignoring all other restrictions gives
+\[
+  P\le q^{-2t_0-t_1-t_2-t_3+\min(t_1,t_2,t_3)}.
+\]
+In $P_*$ the type probabilities are $q^{-2}$, $(q-1)/q^2$ for each
+of types 1--3, and $(1-1/q)(1-2/q)$ for type 4. Consequently
+$P/P_*\le c\,q^{\min(t_1,t_2,t_3)}$ for an absolute constant $c$
+for all sufficiently large $q$.
+
+Truncate the target ball individually before taking its second moment.
+For a uniform target in the ball, let $e_N$ be its expected fraction of
+zero blocks. The first-moment proof showed $e_N\to0$. Set $s_N=\sqrt{e_N}$
+and let $T$ consist of the nonzero targets with at most $s_NN$ zero blocks.
+Markov's inequality gives $|T|=(1-o(1))V_n(D-1)$. If $Z_T$ counts words
+of $B$ in $T$, the individual inclusion estimates above give
+$\E Z_T\sim\E Z$ and $\E(Z-Z_T)=o(\E Z)$.
+
+For two targets in $T$, $t_0+t_1\le s_NN$, $t_0+t_2\le s_NN$,
+and $\min(t_1,t_2,t_3)\le s_NN$. If $t>K/2$ then
+$t_3>K/2-2s_NN$. To bound the proportion of such pairs, draw first two
+independent strings of independent Bernoulli$(\delta)$ bits. Their chance
+to agree on a block is $(\delta^2+(1-\delta)^2)^m=q^{-b}$ with
+$b=-\log_2(\delta^2+(1-\delta)^2)>0$. A union bound over block subsets
+bounds the chance to agree on at least $K/2-2s_NN$ blocks by
+$2^Nq^{-b(K/2-2s_NN)}$ for all large $N$. Uniform measure on the binary
+ball is dominated pointwise by $O(\sqrt n)$ times this Bernoulli law:
+the latter is smallest on the outermost shell, and Stirling's estimate
+there gives this ratio. For two independent targets this costs $O(n)$.
+Thus the total contribution of atypical ordered distinct pairs in $T$,
+relative to $Q^2V_n(D-1)^2$, is at most
+\[
+ O(n)\,2^N q^{s_NN-b(K/2-2s_NN)}=o(1).
+\]
+Here $K/N\to R>0$ and $\log_2 q=m\to\infty$. The unweighted proportion
+of pairs in $T^2$ with $t>K/2$ also tends to zero by the same agreement
+bound; the diagonal has vanishing relative size.
+
+The typical distinct pairs therefore give
+$\E[Z_T(Z_T-1)]=(1+o(1))Q^2V_n(D-1)^2$. Above GV we have
+$\E Z_T\sim QV_n(D-1)\to\infty$, so
+$\operatorname{Var}(Z_T)=o((\E Z_T)^2)$. Chebyshev's inequality gives
+$Z_T/\E Z\to1$ in probability. Markov's inequality applied to the
+nonnegative remainder $Z-Z_T$ extends the conclusion to $Z$. Below GV
+the first moment tends to zero, so Markov's inequality gives success.
+\end{proof}
+\begin{theorem}[Rarity of successful full-length choices]
+If in addition $N=q=2^m$ and $R>1-h_2(\delta)$, then there is
+$c=c(\delta,R)>0$ such that $\Prb(Z=0)\le2^{-c n}$ for all
+sufficiently large $n=mN$ in the family.
+\end{theorem}
+\begin{proof}
+Normalize by $Q^2|T|^2$ and keep the error terms in the preceding estimates.
+Here $|T|/V_n(D-1)\to1$, so the normalized weighted contribution of
+atypical pairs is $O(n)2^Nq^{s_NN-b(K/2-2s_NN)}=2^{-\Omega_{\delta,R}(n)}$.
+For all typical distinct pairs the joint inclusion probability is at most
+$Q^2(1+O(3^l/l!))$, $l=\lfloor K/2\rfloor$. Every individual target
+in $T$ has inclusion probability $Q(1+O(1/l!))$, since $s_NN\le K/2$
+eventually. Comparing the factorial second moment with $(\E Z_T)^2$ thus gives
+\[
+ \frac{\operatorname{Var}(Z_T)}{(\E Z_T)^2}
+ \le O\!\left( (Q|T|)^{-1}+3^l/l!\right)+2^{-\Omega_{\delta,R}(n)}.
+\]
+We have $Q|T|=2^{n(R-1+h_2(\delta)+o(1))}$; also $l\sim RN/2$ and
+$\log_2 N=m$, so Stirling gives $3^l/l!=2^{-\Omega_R(n)}$.
+The event $Z=0$ implies $Z_T=0$, and Chebyshev's inequality proves
+the bound.
+\end{proof}
+This threshold describes the random-basis ensemble. A sufficiently rare
+sequence of exceptional bases could still yield a counterexample.
+\newpage
+\heading{12. A test of the actual binary distance spectrum of an AG outer code}
+Let $q=2^k$ with $k\ge3$, and fix an $\mathbb F_2$-linear bijection
+$\phi:\mathbb F_q\to\mathbb F_2^k$. Let $C_N$ be a linear
+$[N,K_N]_q$ code and let $A_w$ count its words of symbol weight $w$.
+Independently choose a uniform $a_i\in\mathbb F_q^\times$ for each
+coordinate and encode $c$ as $(\phi(a_ic_i))_{i=1}^N$. The resulting
+binary code has length $n=kN$ and dimension $kK_N$. Independent
+uniform invertible binary maps on the blocks give the same marginal
+weight law for each word.
+
+\begin{theorem}[Exact first moment and the critical outer weight]
+Fix $0<x<1/2$, $D=\lceil xn\rceil-1$, $p=1-(1-x)^k$, and set
+\[
+ J(z)=\frac{(1+z)^k-1}{q-1},\qquad
+ H_D(P)=\sum_{j=0}^D [z^j]P(z).
+\]
+The expected number $Z$ of nonzero binary words of weight at most $D$ is
+\[
+ \mathbb E Z=\sum_{w=1}^N A_w H_D(J^w).
+\]
+Thus $\mathbb E Z<1$ certifies one choice of scalings with relative
+distance at least $x$. Taking a uniform $b_N$-dimensional binary
+subcode multiplies the expectation by exactly
+$(2^{b_N}-1)/(2^{kK_N}-1)$.
+
+Suppose $K_N/N\to R$ and, for $w_N$ nearest to $pN$, the enumerator
+has the random-linear exponent
+\[
+ N^{-1}\log_2 A_{w_N}
+ =kR-k+h_2(p)+p\log_2(q-1)+o(1).
+\]
+Then
+\[
+ \liminf_{N\to\infty}N^{-1}\log_2\mathbb E Z
+ \ge k(R-1+h_2(x)).
+\]
+If a uniform binary subcode has final limiting binary rate $R'>0$,
+the corresponding lower bound is $k(R'-1+h_2(x))$.
+\end{theorem}
+\begin{proof}
+Each nonzero symbol scales independently and uniformly over the
+nonzero words of $\mathbb F_2^k$. Its binary-weight generating
+polynomial is $J$. Linearity of expectation gives the formula, and
+every nonzero binary vector in the ambient code survives random
+subcoding with the displayed probability by symmetry.
+
+To lower-bound the contribution at $w_N$, put independent Bernoulli($x$)
+bits on one block and condition on a nonzero block. The resulting
+law $\nu$ on $q-1$ patterns satisfies
+$h_2(p)+p H(\nu)=k h_2(x)$ and
+$\mathbb E_\nu |b|=kx/p$. Among the $w_N$ nonzero blocks choose a
+type whose pattern counts differ from $w_N\nu_b$ by bounded amounts.
+After rounding, its total binary weight differs from $kxN$ by
+a bounded amount, because $k$ is fixed. If needed, change a bounded
+number of weight-two patterns to weight-one patterns so that the
+weight is at most $D$; $\nu$ assigns positive mass to both weights.
+The multinomial estimate gives at least $2^{w_N H(\nu)+o(N)}$ such
+strings. Dividing by $(q-1)^{w_N}$ and multiplying by $A_{w_N}$
+gives the exponent claimed. The thinning factor gives the final assertion.
+\end{proof}
+
+\begin{theorem}[A sufficient dual-distance condition for the critical layer]
+Write $u=(1-x)^k$ so $p=1-u$. If
+\[
+ \liminf_{N\to\infty}\frac{d(C_N^\perp)}{N}
+ >u+\frac{4p}{q},
+\]
+then with $w_N$ nearest to $pN$,
+\[
+ A_{w_N}=(1+o(1))\,q^{K_N-N}\binom{N}{w_N}(q-1)^{w_N}.
+\]
+\end{theorem}
+\begin{proof}
+A uniform word of $C_N$ is uniform on any specified set of
+at most $d(C_N^\perp)-1$ coordinates: failure of surjectivity would
+give a nonzero dual word supported there. Write $w=w_N$, and fix the
+$N-w$ coordinates that must vanish. Their joint probability of being
+zero is $q^{-(N-w)}$. Conditional on this event, any further set of
+at most $d(C_N^\perp)-1-(N-w)$ coordinates remains independent uniform.
+Take consecutive truncation orders $\ell-1,\ell$ with
+$\ell=\lceil4w/q\rceil$. The strict hypothesis makes both orders
+available for all sufficiently large $N$. The Bonferroni bounds on
+the probability that all the other $w$ symbols are nonzero are identical
+to the corresponding bounds for full independence. The common interval
+has width at most
+\[
+ \binom{w}{\ell}q^{-\ell}
+ \le \left(\frac{e w}{q\ell}\right)^{\ell}
+ \le \exp\big(-(4\ln4-4)w/q\big).
+\]
+The independent probability $(1-1/q)^w$ is at least
+$\exp(-[q/(q-1)]w/q)$. Since $4\ln4-4>q/(q-1)$ for $q\ge8$, the
+relative error tends to zero exponentially, uniformly in the chosen
+set. Multiply by $q^{K_N}\binom Nw q^{-(N-w)}$ and simplify.
+\end{proof}
+
+In particular, for one-point evaluation AG codes from a tower with
+$g_N/N\to1/(\sqrt q-1)$, take the nonspecial evaluation range
+$2g_N-2<\deg G_N<N$. Then $K_N=\deg G_N+1-g_N$ and
+$d(C_N^\perp)\ge\deg G_N-2g_N+2=K_N-g_N+1$.
+Whenever $R-1/(\sqrt q-1)>u+4(1-u)/q$, the previous two theorems
+apply. For any fixed $x$ and fixed $1-h_2(x)<R<1$, all sufficiently
+large fixed $q=4^r$ satisfy this inequality, and $R$ lies in the
+nonspecial evaluation range for all sufficiently large $q$.
+In that range the mean bad-word count grows exponentially, even
+when it is computed from the true binary weight distribution.
+A large mean alone leaves open the existence of exceptional scalings.
+
+For $x=1/4$, the condition already covers every square binary
+extension size $q=4^r\ge256$ and every design rate
+$1-h_2(1/4)<R<1-1/(\sqrt q-1)$. At $q=256$ the threshold is
+\[
+ \frac1{15}+\left(\frac34\right)^8+
+ \frac{1-(3/4)^8}{64}
+ =\frac{11377489}{62914560}<\frac3{16}
+ <1-h_2(1/4)\approx0.188722.
+\]
+The last strict inequality is equivalent to $3^{12}>2^{19}$.
+For larger $q$, $u=(3/4)^k$, $4/q$, and $1/(\sqrt q-1)$ decrease;
+$u+(1-u)v$ increases in each of $u,v\in[0,1]$.
+A uniform binary subcode selected from one of these parent ensembles
+still has an exponentially growing mean bad-word count when its own
+limiting rate exceeds $1-h_2(1/4)$. These are lower bounds on the
+mean. They establish neither high-probability failure of the random
+construction nor impossibility of distance-aware expurgation.
+\newpage
+\heading{13. A distance-spectrum test for algebraic-geometric outer codes}
+Let $q=2^k$ and let $X/\F_q$ be a smooth projective geometrically integral
+curve of genus $g$ with $N$ distinct rational evaluation points. Take
+$0\le b<N$. Choose a rational divisor class uniformly from $\mathrm{Pic}^b(X)(\F_q)$,
+of size $H=\#\mathrm{Pic}^0(X)(\F_q)$, and choose in each class a rational
+representative $G$ disjoint from the evaluation points (by weak approximation).
+Evaluation on $L(G)$ is injective since $b<N$. Let
+$Z_X(T)=\sum_{i\ge0}a_iT^i$ count effective rational divisors, with $a_i=0$
+for $i<0$.
+
+\begin{lemma}[Exact averaged outer spectrum]
+For $1\le w\le N$ the average number of outer words of weight $w$ equals
+\[
+ \overline A_w=\frac{q-1}{H}\binom Nw
+ [T^{b-N+w}](1-T)^w Z_X(T).
+\]
+A coefficient at a negative index is zero.
+\end{lemma}
+\begin{proof}
+For a prescribed support $S$ of size $w$, set $D_0=\sum_{P\notin S}P$,
+summing over evaluation points. The nonzero functions vanishing off $S$
+and at every point in $J\subseteq S$ number
+$q^{\ell(G-D_0-\sum_{P\in J}P)}-1$. Translating the uniform divisor class
+and counting nonzero sections up to nonzero scalar give class average
+$(q-1)a_{b-N+w-|J|}/H$: each effective representative contributes exactly
+$q-1$ sections. Inclusion--exclusion on $J$, followed by summation over
+$S$, gives the formula.
+\end{proof}
+Fix an injective $\F_2$-linear map $\phi:\F_q\to\F_2^m$ and put
+$P(z)=(q-1)^{-1}\sum_{a\ne0}z^{\mathrm{wt}(\phi(a))}$.
+Scale the outer symbols independently by uniform nonzero field elements
+before applying $\phi$. For integer target distance $D\ge1$, the exact
+average number of nonzero binary words of weight below $D$ is
+\[
+ \mu_D=\sum_{w=1}^N\overline A_w\sum_{v=0}^{D-1}[z^v]P(z)^w .
+\]
+Indeed each fixed weight-$w$ word acquires $w$ independent uniform nonzero
+symbols. Intersect the image with the kernel of $s\ge0$ independent
+uniform binary linear functionals on $\F_2^{mN}$. Each nonzero word survives
+with probability $2^{-s}$. If $2^{-s}\mu_D<1$, some resulting binary code
+has distance at least $D$ and dimension at least
+$k\max(0,b+1-g)-s$ by Riemann--Roch. A positive dimension bound yields a
+nontrivial code. Cohen and Manket also average over divisor classes to
+control close pairs in restricted alphabets \cite{fortytwo}; here the
+inner weight polynomial tracks distances after binary scaling.
+
+\emph{A finite check.} On $y^2+y=x^3$ over $\F_4$ take all eight affine
+points and $b=2$. The smooth cubic has genus one and nine rational points
+including $O$ at infinity, so $H=9$. For $w=6$ the formula gives
+$\overline A_6=28/3$, with all smaller positive layers empty. Identify
+$\F_4$ linearly with $\F_2^2$; then $\mu_7=(28/3)(2/3)^6=1792/2187<1$.
+In fact $G=2O$ and unit scalings already give a $[16,4,8]_2$ code:
+$L(2O)=\langle1,x\rangle$, and each field element occurs twice among the
+$x$-coordinates. Every nonconstant affine function contributes binary
+weight eight, and the three nonzero constants have weights $8,8,16$.
+This single length does not settle any asymptotic rate.
+
+For the fixed class $2O$, enumeration of all $3^8$ scalings gives minimum distances $6,7,8$ with multiplicities $4638,1872,51$. At this class the mean count of words below weight 7 is $256/243>1$, yet 1923 scalings attain distance at least 7. This explicitly shows why a large first moment alone cannot rule out successful scalings.
+\newpage
+\heading{14. A necessary distance-spectrum condition for a counterexample}
+Let $M=|C|$ and $B_i=M^{-1}|\{(x,y)\in C^2:\dist(x,y)=i\}|$.
+The distance distribution records the mean number of neighbours at each
+distance. The following necessary condition uses translated Hamming
+spheres, a classical method in the study of distance distributions
+\cite{kalailinial}.
+
+\begin{theorem}[An occupied distance layer]
+Fix $0<\delta<1/2$ and $\eta>0$. If $d(C)\ge\lceil\delta n\rceil$ and
+$M\ge2^{n(1-h_2(\delta)+\eta)}$, then at all sufficiently large such
+lengths there is an even integer $i$ with
+\[
+ \lceil\delta n\rceil\le i\le 2\delta(1-\delta)n+\sqrt n,
+ \quad B_i\ge 2^{n(\eta+\ell(\delta))-O_\delta(\log n)},
+\]
+where $\ell(\delta)=h_2(\delta)-\delta-(1-\delta)
+h_2(\delta/(2(1-\delta)))>0$.
+\end{theorem}
+\begin{proof}
+Set $r=\lfloor\delta n\rfloor$, $\rho=r/n$, $V=\binom nr$ and
+$\tau=2\rho(1-\rho)+n^{-1/2}$. For each cube point $z$, let $L_z$ count
+codewords at distance $r$ from $z$. For a nonempty such intersection,
+let $u_j$ be the fraction of its words differing from $z$ at coordinate
+$j$. The mean of the $u_j$ is $\rho$. The mean distance of two
+independent uniform words in the intersection is
+$2\sum_j u_j(1-u_j)\le2n\rho(1-\rho)$. Thus the number of ordered
+pairs at distance at most $\tau n$, including identical pairs, is at
+least $cL_z^2$, where $c=1-2\rho(1-\rho)/\tau$.
+
+A pair at even distance $i$ lies on exactly
+$K_i=\binom i{i/2}\binom{n-i}{r-i/2}$ of these spheres; take $K_i=0$
+for odd $i$ or infeasible binomial coefficients. Sum over $z$, use
+$\sum_zL_z=MV$ and Cauchy--Schwarz, and subtract the identical pairs:
+\[
+ \sum_{1\le i\le\tau n} B_i K_i/V\ \ge\ cMV/2^n-1.
+\]
+For a feasible $i>0$, put $t=i/n$ and $u=(\rho-t/2)/(1-t)$. The
+binomial entropy estimate gives $n^{-1}\log_2 K_i\le
+f_\rho(t)=t+(1-t)h_2(u)$. Its derivative in the interior is
+$1+\tfrac12\log_2(u(1-u))<0$. Since $B_i>0$ requires $t\ge\delta$
+and $\rho\le\delta$, we have $f_\rho(t)\le f_\delta(\delta)$;
+here $h_2$ is increasing on $[0,1/2]$.
+Stirling's estimate gives $\log_2 V=nh_2(\delta)-O_\delta(\log n)$.
+Now $c^{-1}=O(\sqrt n)$, so one of the at most $n$ even distance layers
+has the stated size. Finally $\ell(\delta)>0$ by strict concavity:
+$\delta$ is the convex combination of $1/2$ and
+$\delta/(2(1-\delta))$ with weights $\delta$ and $1-\delta$.
+\end{proof}
+This condition constrains a putative code's actual pair distances.
+A large occupied distance layer alone does not violate minimum distance.
+
+At $\delta=1/4$, $\ell(1/4)\approx0.0737613$. The forced layer lies between $n/4$ and $3n/8+\sqrt n$. Its mean number of neighbours has exponential rate at least $\eta+\ell(1/4)$.
+\newpage
+\heading{15. Formal scope and remaining question}
+The Lean 4 source \texttt{BinaryGV.lean} uses the standard library. It covers the finite Gilbert bound, projection collisions, integer mask weights, a large projection fiber, and integer comparisons for 64 symbols. The last namespace specifies the exact weight spectrum and minimum distance of the elliptic example in Section 13. The proofs of the asymptotic results are given in this article.
+
+\textbf{Verification.} From the project directory, \texttt{make lean} runs the formal companion with the version specified in \texttt{lean-toolchain}. The target \texttt{make check} runs the exact RS comparisons and finite spectra from Sections 9 and 13 and the independent projection enumeration. The latter covers all 65,814 binary codes of lengths 0 through 4, 1,050,698 code--mask pairs and 329,070 weighted collision comparisons. The Python script accepts \texttt{--exact} to display rational first moments.
+
+The open upper bound appears as the proposition \texttt{AsymptoticGVTightness}. For rational $\delta=a/b$ and each integer $t\ge1$, it requires $(|C|V_n(d-1))^t\le 2^{tn+n}$ eventually for all separated codes, with $d=\lceil n\delta\rceil$. Taking logarithms, using the volume limit, and sending $t\to\infty$ gives the rational-distance bound. Monotonicity of $R_2$ and continuity of $h_2$ extend it to real distances from below. This proposition remains unproved.
+
+A factor polynomial in $n$ contributes only $O(\log n/n)$ to rate, including the finite-length improvement for linear codes in \cite{linear}. The alphabet-42 result \cite{fortytwo} and the low-rate leading coefficient for a binary AG construction \cite{oneinner} concern different regimes. A binary counterexample still requires a fixed positive rate gain at one fixed distance along unbounded lengths.
+
+\begin{thebibliography}{99}\small
+\bibitem{current} O. Alrabiah and V. Guruswami. Binary code rate bounds via classical--quantum channels. Preprint, 2026. \href{https://arxiv.org/abs/2608.09347}{arXiv:2608.09347}.
+\bibitem{constrained} K. Goyal and H. M. Kiah. Evaluating the Gilbert--Varshamov bound for constrained systems. \emph{Entropy} 26 (2024), 346. \href{https://doi.org/10.3390/e26040346}{doi:10.3390/e26040346}.
+\bibitem{distribution} J. Hao, H. Huang, G. Livshyts, and K. Tikhomirov. Distribution of the minimum distance of random linear codes. \emph{IEEE Transactions on Information Theory} 68 (2022), 6388--6401. \href{https://doi.org/10.1109/TIT.2022.3170341}{doi:10.1109/TIT.2022.3170341}.
+\bibitem{barg} A. Barg and G. D. Forney, Jr. Random codes: Minimum distances and error exponents. \emph{IEEE Transactions on Information Theory} 48 (2002), 2568--2573. \href{https://user.eng.umd.edu/~abarg/reprints/rce.pdf}{Author copy}.
+\bibitem{ag} T. H{\o}holdt, J. H. van Lint, and R. Pellikaan. Algebraic geometry codes. In \emph{Handbook of Coding Theory}, vol. 1, 1998, 871--961. \href{https://www.cs.utexas.edu/~danama/courses/codes/lec7-AG-codes.pdf}{Chapter}.
+\bibitem{fortytwo} G. Cohen and T. Manket. Beating the Gilbert--Varshamov bound at alphabet size 42. ECCC TR26-272, 2026. \href{https://eccc.weizmann.ac.il/report/2026/272/}{Report}.
+\bibitem{linear} C. Yuan and R. Zhu. A $\Theta(n)$-multiplicative improvement of the Gilbert--Varshamov bound for linear and quantum codes. Preprint, 2026. \href{https://arxiv.org/abs/2611.16447}{arXiv:2611.16447}.
+\bibitem{oneinner} Y. Maeda and R. Kondo. Concatenated codes with one inner code: Low-rate Gilbert--Varshamov asymptotics from algebraic-geometric codes. Preprint, 2026. \href{https://arxiv.org/abs/2611.16179}{arXiv:2611.16179}.
+\bibitem{retter} C. T. Retter. The average binary weight-enumerator for a class of generalized Reed--Solomon codes. \emph{IEEE Transactions on Information Theory} 37 (1991), 346--349. \href{https://doi.org/10.1109/18.75251}{doi:10.1109/18.75251}.
+\bibitem{mdsspectrum} M. El-Khamy and R. J. McEliece. The partition weight enumerator of MDS codes and its applications. IEEE International Symposium on Information Theory, 2005. \href{https://arxiv.org/abs/cs/0505054}{arXiv:cs/0505054}.
+\bibitem{kalailinial} G. Kalai and N. Linial. On the distance distribution of codes. \emph{IEEE Transactions on Information Theory} 41 (1995), 1467--1472. \href{https://doi.org/10.1109/18.412711}{doi:10.1109/18.412711}.
+\end{thebibliography}
+\end{document}
