@@ -1,0 +1,12 @@
+GF(4) [4,2] verification: counts for binary weights 0 through 8
+0 0 0 288 480 312 108 24 3
+Elliptic GF(4), fixed divisor 2O: unscaled binary weight counts {0: 1, 8: 14, 16: 1}
+Minimum distances across all 3^8 scalings {6: 4638, 7: 1872, 8: 51}
+Mean nonzero word count below binary weight 7: 256/243
+Explicit RS [64,16] scales (15, 1, 1, 8, 9, 13, 7, 13, 3, 8, 5, 2, 6, 13, 13, 7)
+Exhaustive minimum 18, attained by 1 nonzero word(s)
+RS outer codes with N=q and required binary distance D=ceil(mN/4)
+   q  N   n   K   D     K/N       mean at K       mean at K+1    unstructured mean at K
+  16  16   64   4  16  0.250000    0.0617015259        4.25327761             0.7983661183
+  64  64  384  13  96  0.203125     0.840481721        61.2102374              1.069320409
+ 256 256 2048  49 512  0.191406     0.458472449        117.368947             0.4584724514

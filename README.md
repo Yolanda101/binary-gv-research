@@ -1,2 +1,38 @@
-# mathematical-conjectures
-Mathematical conjectures, research notes and reproducible computations, organized by problem.
+# Binary Gilbert–Varshamov tightness
+
+Does the largest asymptotic rate of a binary code with fixed relative distance $0<\delta<1/2$ equal $1-h_2(\delta)$? The unrestricted conjecture is **open**. The [research note](01-binary-gv/paper/Binary-GV-Research-Note.pdf) studies binary images of outer codes and gives finite examples, limits on specific construction guarantees, and results for random binary bases. The [LaTeX source](01-binary-gv/paper/Binary-GV-Research-Note.tex) contains the proofs and references.
+
+[Download the complete research package](Binary-GV-Research.zip)
+
+## Results to reproduce
+
+| Binary length | Dimension | Minimum binary distance | Evidence |
+|---:|---:|---:|---|
+| 64 | 16 | 18 | The script enumerates all 65,535 nonzero words of an explicitly scaled Reed–Solomon code. Exactly one has weight 18. |
+| 384 | 78 | At least 96 | The exact expected number of nonzero words below weight 96 is less than one. |
+| 2048 | 392 | At least 512 | The exact expected number of nonzero words below weight 512 is less than one. |
+
+For linear MDS outer codes over fields of size $q=2^m$, with $m,N\to\infty$, $N\le q$, and $K/N\to R\in(0,1)$, the paper computes the asymptotic mean low-weight count under independent coordinate scaling. Under independent uniform binary bases, the count divided by its expectation converges in probability to one above GV. When $N=q$, the proportion of bases meeting a fixed distance at rates strictly above GV is exponentially small. These estimates leave the existence of exceptional codes open.
+
+## Reproduction
+
+Run the commands from the repository root. The experiments use Make, Python 3.10 or later with the standard library, and a C++20 compiler.
+
+```sh
+make check
+python3 -I -S GVWeightSpectrum.py --exact
+```
+
+The `spectrum` target runs [GVWeightSpectrum.py](GVWeightSpectrum.py) for the finite Reed–Solomon and elliptic-code experiments and compares the output with [expected.txt](expected.txt). The [C++ projection check](projection_check.cpp) runs under `make projection` and enumerates all binary codes of lengths 0 through 4. It checks projection collisions for 1,050,698 code–mask pairs and weighted collisions in 329,070 cases. Both checks run under `make check`.
+
+To rebuild the paper, install pdfLaTeX and latexmk, then run `make paper`. The rebuilt PDF is written to `build/paper/Binary-GV-Research-Note.pdf`.
+
+## Formal companion
+
+[BinaryGV.lean](BinaryGV.lean) uses Lean's standard library. It contains proofs for the finite covering argument, projection-collision bounds with integer mask weights, a large projection fiber, arithmetic comparisons for the 64-symbol case, and the finite elliptic example's spectrum and minimum distance. The article supplies the proofs of the asymptotic random-ensemble results. The unrestricted asymptotic converse appears as the proposition `BinaryGilbert.AsymptoticGVTightness` and remains unproved.
+
+The [toolchain pin](lean-toolchain) selects Lean 4.19.0. With that toolchain available through elan, run the kernel check locally with the command below.
+
+```sh
+make lean
+```
