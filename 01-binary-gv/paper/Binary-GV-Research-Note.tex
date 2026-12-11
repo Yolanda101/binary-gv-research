@@ -5,7 +5,7 @@
 \usepackage{lmodern}
 \usepackage{microtype}
 \definecolor{ink}{HTML}{18394C}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdftitle={Testing the binary Gilbert--Varshamov tightness conjecture}}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdftitle={Projection Collisions and Distance Spectra in the Binary Gilbert--Varshamov Problem}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\F}{\mathbb F}
@@ -20,18 +20,49 @@
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
 \pagestyle{myheadings}
-\markboth{Binary Gilbert--Varshamov tightness}{Binary Gilbert--Varshamov tightness}
+\markboth{Projection collisions and distance spectra}{Projection collisions and distance spectra}
 \begin{document}
-\thispagestyle{plain}
-{\small\scshape Coding theory \hfill Research note, 28 November 2026}\par
-\vspace{4mm}
-{\huge\bfseries\color{ink} Testing the binary Gilbert--Varshamov\\tightness conjecture\par}
-\vspace{1mm}
-{\large Distance guarantees for binary concatenated codes\par}
-\vspace{2mm}
-\textbf{Abstract.} Does any sequence of binary codes beat $g(\delta)=1-h_2(\delta)$ by a fixed positive amount? We study the actual distances obtained by expanding outer codes into binary blocks. Exact weight enumerators certify binary codes of length 384 and dimension 78 with minimum distance at least 96, and of length 2048 and dimension 392 with minimum distance at least 512. An explicit length-64 example has dimension 16 and minimum distance 18. For linear MDS outer codes, with growing field size $q=2^m$ and growing outer length $N\le q$, we determine the expected number of low-weight binary words to relative error $o(1)$. Under independent uniform binary bases, the low-weight word count divided by its expectation converges in probability to one at fixed rates above the GV threshold. At full outer length $N=q$, the fraction of bases achieving a fixed rate above GV at the target distance is exponentially small. We also analyze fixed-field algebraic-geometric codes and a necessary distance-spectrum condition for any counterexample. The unrestricted binary conjecture remains open.
+\title{\textbf{Projection Collisions and Distance Spectra\\
+in the Binary Gilbert--Varshamov Problem}}
+\author{}
+\date{11 December 2026}
+\maketitle
+\begin{abstract}
+The binary Gilbert--Varshamov bound gives a rate of \(1-h_2(\delta)\)
+at relative distance \(\delta\). Its sharpness for unrestricted binary codes
+is open. We examine three approaches to the converse. First, collision
+inequalities give limits on concatenation guarantees, and a Walsh
+expansion leads to a classification of binary lists that balance every
+coordinate projection. Second, exact enumerators certify binary images
+at lengths 64, 384, and 2048. For growing MDS outer codes, we derive
+the mean low-weight count and analyze its concentration under independent
+binary bases. Third, a sphere-overlap argument gives an explicit
+mutual-information excess in an occupied distance layer of a hypothetical
+above-GV code. At relative distance \(1/4\) this forces exponentially many
+off-equilateral triples, but genuine below-GV codes rule out an
+upper-bound strategy that ignores rate and layer. Truncated random
+weights preserve fixed-order sphere exponents while violating a
+degree-two Walsh constraint above GV. The proofs and finite verification
+scripts separate these results from the unresolved asymptotic converse.
+\end{abstract}
 
-\heading{1. The claim and the quantifiers}
+\section{Introduction and statement of the problem}
+A claim about the GV curve can concern a particular concatenation
+guarantee, a typical code in a random ensemble, or every binary code.
+These statements have different quantifiers. A guarantee that falls below
+GV leaves open what a better construction can achieve. Concentration
+of the low-weight count in an ensemble leaves open what an exceptional
+member can achieve. An unrestricted converse must instead bound all
+distance-separated subsets of the binary cube.
+
+Sections~2--8 treat random linear codes, projection collisions, and
+concatenation guarantees. Sections~9--13 analyze actual binary images
+of MDS and algebraic-geometric outer codes. Section~14 derives
+conditions on the distance spectrum of an arbitrary putative
+counterexample and tests two ways of converting them into an upper
+bound. Section~15 states the conclusions and explains how to reproduce
+the finite calculations. Appendix~A treats exact projection balance.
+
 Let $A_2(n,d)$ be the largest cardinality of a subset of $\{0,1\}^n$ of pairwise Hamming distance at least $d$. All subsets are allowed. Write
 \[
 \rate(\delta)=\limsup_{n\to\infty}\frac{\log_2 A_2(n,\lceil\delta n\rceil)}{n},
@@ -59,8 +90,7 @@ At $\delta=1/4$, the packing upper bound is about $0.45644$. For a sharper compa
 \]
 The endpoints are approximately $0.188722$ and $0.350379$. This explicit upper estimate applies to all binary codes. The product-distance estimate in Section 7 applies to a restricted construction.
 
-\newpage
-\heading{2. What the random linear ensemble proves}
+\section{What the random linear ensemble proves}
 Choose a $k\times n$ matrix $G$ over $\F_2$ with independent uniform entries, $k=\lfloor Rn\rfloor$, $0<R<1$. Give each message $u$ the word $uG$. For $d=\lceil\delta n\rceil$ let $Z$ count nonzero messages with word weight strictly less than $d$. Distance $d$ and injectivity hold simultaneously precisely when $Z=0$.
 
 \begin{theorem}[Typical random linear codes]
@@ -80,7 +110,7 @@ The lower bound follows from $(\E Z)^2\le\Prb(Z>0)\E Z^2$. The success probabili
 \end{proof}
 These statements concern the fraction of successful matrices in the ensemble \cite{barg,distribution}. A single exceptional code could still refute tightness.
 
-\heading{3. A collision inequality for every binary inner code}
+\section{A collision inequality for every binary inner code}
 Fix a set $C\subseteq\{0,1\}^m$ of $q\ge2$ words with minimum distance $d$. For independent uniform $X,Y\in C$, and $0<z<1$, set
 \[
 b(z)=\left(\frac{1+z}{2}\right)^m,\quad
@@ -94,8 +124,7 @@ $b(z)\le K(z)\le M(z)$. The first inequality is strict if $C$ is a proper subset
 Retain each coordinate independently with probability $1-z$, obtaining a set $T$. For fixed $X,Y$, the two projections agree with probability $z^{\dist(X,Y)}$. For fixed $T$, let $p_u=\Prb(X|_T=u)$. Their collision probability is $\sum_u p_u^2\ge2^{-|T|}$ by Cauchy--Schwarz. Averaging gives $K(z)\ge\E 2^{-|T|}=b(z)$. If $C$ is proper, $T=[m]$ has positive probability and yields $1/q>2^{-m}$. Finally $\Prb(X=Y)=1/q$ and on its complement $\dist(X,Y)\ge d$. This gives $K(z)\le M(z)$. In the whole cube with $m\ge2$, $d=1$ and some pairs have distance 2.
 \end{proof}
 
-\newpage
-\heading{4. Testing a counterexample built by concatenation}
+\section{Testing a counterexample built by concatenation}
 Map each of $q$ symbols to a distinct binary word of length $m$ and minimum distance $d$. If an outer code has length $N$, size $L$, and relative distance at least $p$, the binary code has length $mN$, size $L$, and relative distance at least $x=pd/m$. Using just the ordinary $q$-ary GV bound on the outer code certifies the following binary rate, in bits per transmitted bit:
 \[
 F(p)=\frac{\log_2q-h_2(p)-p\log_2(q-1)}{m}.
@@ -119,7 +148,7 @@ In fact, writing $z_*=w_*^{1/d}$ yields a computable shortfall
 \]
 This result holds for nonlinear inner codes as well. It explains why optimizing a short inner code against this outer GV formula cannot certify even a small positive asymptotic gain. The estimate concerns each finite inner code; it asserts no uniform positive shortfall over all inner lengths.
 
-\heading{Can a stronger outer code cross the curve?}
+\subsection*{Can a stronger outer code cross the curve?}
 Suppose an outer bound takes the affine form $R_{\rm out}\ge a-p$, in base-$q$ symbols. Write $k=\log_2 q$. The resulting straight line for a binary relative distance $x$ is $L(x)=ka/m-(k/d)x$. For $k/d>0$, differentiation of $h_2$ gives
 \begin{align}
 \max_{0\le x\le1/2}\{L(x)-\gv(x)\}
@@ -128,8 +157,7 @@ x_*&=(1+2^{k/d})^{-1}. \nonumber
 \end{align}
 A negative right-hand side rules out the whole line, including its physically admissible distance interval. A positive value would still require $x_*$ or another improving point to lie in that interval.
 
-\newpage
-\heading{5. The 64-symbol TVZ line and arbitrary binary inner codes}
+\section{The 64-symbol TVZ line and arbitrary binary inner codes}
 The standard TVZ asymptotic outer guarantee on a square field is $R_{\rm out}\ge 1-p-1/(\sqrt q-1)$ \cite{ag}. The choice $q=64$ is the first square power of two greater than 49, the classical large-alphabet benchmark \cite{fortytwo}. We allow an arbitrary set of 64 binary inner words, without a linearity condition.
 
 \begin{theorem}[All 64-word inner codes]
@@ -166,8 +194,7 @@ $36/(7m)+\log_2(1+2^{-6/d})$ is at most $6/7+3/128$ or $36/49+3/16$, both strict
 \end{proof}
 The theorem rules out the parameter guarantee from this particular outer line even after optimizing over every binary inner code. More detailed distance information, different outer bounds, and binary constructions without this concatenation remain possible.
 
-\newpage
-\heading{6. The TVZ line over every square field}
+\section{The TVZ line over every square field}
 \begin{theorem}[All square field sizes]\label{thm:all-tvz}
 Let $q=s^2$ with $s\ge2$ a prime power, $k=\log_2q$, and
 $a=1-1/(s-1)$. For any set of $q$ distinct binary words of length $m$
@@ -257,8 +284,7 @@ $s=4$. Thus
 Dividing by $k+1$ proves $\log_2(1+s^{-1})<1-ka/(k+1)$,
 as required.
 \end{proof}
-\newpage
-\heading{7. Growing inner alphabets and arbitrary outer codes}
+\section{Growing inner alphabets and arbitrary outer codes}
 Let $C_j\subseteq\{0,1\}^{m_j}$ have $q_j\ge2$ words and minimum distance
 $d_j$. Let an outer code over $q_j$ symbols have length $N_j$, size
 $L_j\ge2$ and relative minimum distance $p_j$. Write $D_j=d_j/m_j$.
@@ -310,8 +336,7 @@ $2\sqrt{x(1-x)}<2\sqrt{2x}-2x$. This proves the strict comparison.
 If the actual concatenated distance exceeds the product guarantee, a family
 can meet an intended distance $x$ even when $\liminf_j p_jD_j<x$. For example, at $x=1/4$ the product-distance rate ceiling is $(1-1/\sqrt{2})^2\approx0.08579$, while binary GV gives $1-h_2(1/4)\approx0.18872$.
 
-\newpage
-\heading{8. Fixed compositions and the full inner distance matrix}
+\section{Fixed compositions and the full inner distance matrix}
 Suppose the outer words all have a prescribed composition. We can build a graph of forbidden pairs using their \emph{actual} binary distances and apply the average-degree independent-set bound. This removes the minimum-distance relaxation used in Section 4. We evaluate the exponent that this procedure certifies, in the spirit of constrained GV bounds \cite{constrained}.
 
 Let $C=\{c_1,\ldots,c_q\}\subseteq\{0,1\}^m$ have distinct words, write $d_{ij}=\dist(c_i,c_j)$, and fix a rational distribution $P$ with $P_i>0$ for all $i$. For every $N$ with integral $NP_i$, let $T_P$ consist of the length-$N$ symbol sequences with exactly $NP_i$ occurrences of $i$. Two independent uniform elements of $T_P$ give binary strings of length $mN$. Write $p_N$ for the probability that their binary distance is strictly below $\lceil mN\delta\rceil$. In the graph joining distinct pairs at such distances, the average degree plus one equals $|T_P|p_N$, including self-pairs. The independent-set bound therefore guarantees a binary code of size at least $1/p_N$. Indeed, keep each vertex that occurs before all its neighbors in a uniformly random ordering. The selected set is independent, and its expected size is $\sum_v (1+\deg v)^{-1}\ge |T_P|/(1+\overline{\deg})$.
@@ -341,7 +366,6 @@ $\liminf -N^{-1}\ln p_N\ge I_P(\delta)$.
 
 For the reverse inequality, choose $Q_0=(1-s)\operatorname{diag}(P)+s P\otimes P$ with $s>0$ small enough that its mean distance is strictly below $m\delta$. Mix any minimizer with an arbitrarily small positive fraction of $Q_0$. The resulting matrix $Q'$ has the same marginals and strict distance slack. Round each $NQ'_{ij}$ down. Its row and column deficits are nonnegative integers of equal total, smaller than $q^2$. Pair the deficit units in any order to fill the table. The normalized table converges to $Q'$ along all admissible $N$ and eventually has distance below $mN\delta$, equivalently below $\lceil mN\delta\rceil$ for integer distances. Continuity of relative entropy and a vanishing mixing fraction now give $\limsup -N^{-1}\ln p_N\le I_P(\delta)$.
 
-\newpage
 To compare $I_P$ with binary GV, use natural logarithms and write $\mathbb E_P u=\sum_iP_i u_i$. The marginal constraints have multipliers $u,v\in\mathbb R^q$, and the distance constraint has multiplier $\lambda\ge0$. The strictly positive matrix $Q_0$ satisfies the distance inequality strictly. Slater's condition thus gives an attained dual optimum (one may remove redundant marginal equations). Minimizing the relative-entropy Lagrangian on the probability simplex gives the Gibbs variational formula
 \[
  I_P(\delta)=\max_{\lambda\ge0,\,u,v}\left\{
@@ -366,8 +390,7 @@ The maximizer is uniquely $\lambda=\ln((1-\delta)/\delta)>0$. Equality requires 
 \end{proof}
 This comparison concerns the $1/p_N$ certificate. The maximum independent set, and hence the best code in the same type class, can be larger than that guarantee.
 
-\newpage
-\heading{9. Binary images with measured and certified distances}
+\section{Binary images with measured and certified distances}
 A $q$-ary linear Reed--Solomon (RS) code evaluates polynomials of degree below $K$ at $N$ distinct elements of $\F_q$. For $q=2^m$, multiply the value at each coordinate by an independently chosen nonzero field element and expand it in a binary basis. This gives binary length $n=mN$ and dimension $k=mK$. The following calculations use the actual binary weights. Retter derived an average binary weight enumerator for a class of generalized RS codes and used it to establish asymptotic goodness \cite{retter}. El-Khamy and McEliece developed partition weight enumerators for MDS codes \cite{mdsspectrum}. Here the enumerator gives exact finite first moments. Section 11 studies concentration under independent binary basis changes.
 
 For a prescribed outer support of size $w\ge N-K+1$ let $j=K-N+w$. The number of words with exactly that support is
@@ -399,8 +422,7 @@ The program tests $\mu<1$ in exact rational arithmetic. These are finite existen
  (15,1,1,8,9,13,7,13,3,8,5,2,6,13,13,7).
 \]
 Enumeration of all $65{,}535$ nonzero messages gives minimum binary weight 18, attained once. Thus this specific $[64,16,18]_2$ code has a larger distance than the product estimate $13$. The companion \texttt{GVWeightSpectrum.py} reproduces the enumeration and table.
-\newpage
-\heading{10. The first moment for independently scaled MDS outer codes}
+\section{The first moment for independently scaled MDS outer codes}
 Let $q=2^m$, and let $C$ be an $[N,K]$ linear MDS code over
 $\mathbb F_q$, with $N\le q$. Expand field symbols using a fixed binary
 basis after multiplying each coordinate by an independent uniform element
@@ -453,8 +475,7 @@ The volume estimate of Section 2 also gives
 This quantifies the finite advantage of the $\mu<1$ certificate. The permitted dimensions $mK$ usually move in increments of $m$. Below GV this estimate certifies successful scalings with probability
 tending to one. Above GV the expectation diverges, and the frequencies
 of individual successful scalings require more than this first moment.
-\newpage
-\heading{11. A two-sided threshold for independent random binary bases}
+\section{A two-sided threshold for independent random binary bases}
 In this section each outer coordinate uses an independent uniform element of
 $\operatorname{GL}_m(\mathbb F_2)$ after binary expansion. Each nonzero
 symbol is still uniform over nonzero $m$-bit blocks, so the relative first
@@ -572,8 +593,7 @@ the bound.
 \end{proof}
 This threshold describes the random-basis ensemble. A sufficiently rare
 sequence of exceptional bases could still yield a counterexample.
-\newpage
-\heading{12. A test of the actual binary distance spectrum of an AG outer code}
+\section{A test of the actual binary distance spectrum of an AG outer code}
 Let $q=2^k$ with $k\ge3$, and fix an $\mathbb F_2$-linear bijection
 $\phi:\mathbb F_q\to\mathbb F_2^k$. Let $C_N$ be a linear
 $[N,K_N]_q$ code and let $A_w$ count its words of symbol weight $w$.
@@ -698,8 +718,7 @@ still has an exponentially growing mean bad-word count when its own
 limiting rate exceeds $1-h_2(1/4)$. These are lower bounds on the
 mean. They establish neither high-probability failure of the random
 construction nor impossibility of distance-aware expurgation.
-\newpage
-\heading{13. A distance-spectrum test for algebraic-geometric outer codes}
+\section{A distance-spectrum test for algebraic-geometric outer codes}
 Let $q=2^k$ and let $X/\F_q$ be a smooth projective geometrically integral
 curve of genus $g$ with $N$ distinct rational evaluation points. Take
 $0\le b<N$. Choose a rational divisor class uniformly from $\mathrm{Pic}^b(X)(\F_q)$,
@@ -757,71 +776,290 @@ weight eight, and the three nonzero constants have weights $8,8,16$.
 This single length does not settle any asymptotic rate.
 
 For the fixed class $2O$, enumeration of all $3^8$ scalings gives minimum distances $6,7,8$ with multiplicities $4638,1872,51$. At this class the mean count of words below weight 7 is $256/243>1$, yet 1923 scalings attain distance at least 7. This explicitly shows why a large first moment alone cannot rule out successful scalings.
-\newpage
-\heading{14. A necessary distance-spectrum condition for a counterexample}
-Let $M=|C|$ and $B_i=M^{-1}|\{(x,y)\in C^2:\dist(x,y)=i\}|$.
-The distance distribution records the mean number of neighbours at each
-distance. The following necessary condition uses translated Hamming
-spheres, a classical method in the study of distance distributions
-\cite{kalailinial}.
+\section{Distance-spectrum constraints beyond pair counts}
+\subsection{Mutual information and the occupied-layer bound}\label{sec:occupied}
+For a binary code \(C\) of size \(M\), set \(R=n^{-1}\log_2M\) and
+\(B_i=M^{-1}|\{(x,y)\in C^2:\dist(x,y)=i\}|\).
+Fix an auxiliary radius \(r=\lfloor\rho n\rfloor\), where \(0<\rho<1/2\),
+and write \(p=r/n\). If two Bernoulli-\(p\) bits disagree with probability
+\(a\), their joint distribution in the order \(00,01,10,11\) is
+\((1-p-a/2,a/2,a/2,p-a/2)\). Their mutual information in bits is
+\begin{equation}\label{eq:info}
+ I_p(a)=2h_2(p)-h_2(a)-f_p(a),\qquad
+ f_p(a)=a+(1-a)h_2\left(\frac{p-a/2}{1-a}\right).
+\end{equation}
+Indeed, first reveal whether the bits differ and then reveal the first bit.
+The total variation from the product law equals \(|a-2p(1-p)|\);
+Pinsker's inequality gives \(I_p(a)\ge 2(a-2p(1-p))^2/\ln 2\).
+The excess vanishes only at the product law.
 
-\begin{theorem}[An occupied distance layer]
-Fix $0<\delta<1/2$ and $\eta>0$. If $d(C)\ge\lceil\delta n\rceil$ and
-$M\ge2^{n(1-h_2(\delta)+\eta)}$, then at all sufficiently large such
-lengths there is an even integer $i$ with
+\begin{theorem}[Distance-layer bound]\label{thm:occupied}
+Suppose \(d(C)\ge\lceil\delta n\rceil\) and \(R+h_2(\rho)-1\)
+is bounded below by a positive constant along a sequence of lengths.
+For all sufficiently large such lengths some even \(i\) satisfies
+\(\delta n\le i\le 2p(1-p)n+\sqrt n\) and
 \[
- \lceil\delta n\rceil\le i\le 2\delta(1-\delta)n+\sqrt n,
- \quad B_i\ge 2^{n(\eta+\ell(\delta))-O_\delta(\log n)},
+ n^{-1}\log_2 B_i
+ \ \ge\ R-1+h_2(i/n)+I_p(i/n)-O(\log n/n).
 \]
-where $\ell(\delta)=h_2(\delta)-\delta-(1-\delta)
-h_2(\delta/(2(1-\delta)))>0$.
+If \(\rho=\delta\) and \(R\ge 1-h_2(\delta)+\eta\) for fixed \(\eta>0\),
+this also yields
+\[
+ n^{-1}\log_2 B_i\ge \eta+\ell(\delta)-O_\delta(\log n/n),\qquad
+ \ell(\delta)=h_2(\delta)-\delta-(1-\delta)
+ h_2\left(\frac{\delta}{2(1-\delta)}\right)>0.
+\]
 \end{theorem}
 \begin{proof}
-Set $r=\lfloor\delta n\rfloor$, $\rho=r/n$, $V=\binom nr$ and
-$\tau=2\rho(1-\rho)+n^{-1/2}$. For each cube point $z$, let $L_z$ count
-codewords at distance $r$ from $z$. For a nonempty such intersection,
-let $u_j$ be the fraction of its words differing from $z$ at coordinate
-$j$. The mean of the $u_j$ is $\rho$. The mean distance of two
-independent uniform words in the intersection is
-$2\sum_j u_j(1-u_j)\le2n\rho(1-\rho)$. Thus the number of ordered
-pairs at distance at most $\tau n$, including identical pairs, is at
-least $cL_z^2$, where $c=1-2\rho(1-\rho)/\tau$.
+Set \(V=\binom nr\) and \(\tau=2p(1-p)+n^{-1/2}\).
+For each center \(z\) in the cube let \(L_z\) count the codewords on its
+sphere of radius \(r\). In a nonempty intersection the mean pair distance,
+with diagonal pairs included, equals \(2\sum_j u_j(1-u_j)\) where \(u_j\)
+is the fraction of words differing from \(z\) in coordinate \(j\).
+Since the mean of the \(u_j\) is \(p\), the distance mean is at most
+\(2np(1-p)\). At least \(cL_z^2\) ordered pairs are at distance at most
+\(\tau n\), where \(c=1-2p(1-p)/\tau\).
 
-A pair at even distance $i$ lies on exactly
-$K_i=\binom i{i/2}\binom{n-i}{r-i/2}$ of these spheres; take $K_i=0$
-for odd $i$ or infeasible binomial coefficients. Sum over $z$, use
-$\sum_zL_z=MV$ and Cauchy--Schwarz, and subtract the identical pairs:
+A distance-\(i\) pair belongs to exactly
+\(K_i=\binom{i}{i/2}\binom{n-i}{r-i/2}\) spheres, with zero for odd or
+infeasible \(i\). Summing over centers, using
+\(\sum_z L_z=MV\) and Cauchy--Schwarz, and subtracting \(MV\) diagonal
+pairs gives
 \[
- \sum_{1\le i\le\tau n} B_i K_i/V\ \ge\ cMV/2^n-1.
+ \sum_{1\le i\le\tau n}B_iK_i\ge cMV^2/2^n-V.
 \]
-For a feasible $i>0$, put $t=i/n$ and $u=(\rho-t/2)/(1-t)$. The
-binomial entropy estimate gives $n^{-1}\log_2 K_i\le
-f_\rho(t)=t+(1-t)h_2(u)$. Its derivative in the interior is
-$1+\tfrac12\log_2(u(1-u))<0$. Since $B_i>0$ requires $t\ge\delta$
-and $\rho\le\delta$, we have $f_\rho(t)\le f_\delta(\delta)$;
-here $h_2$ is increasing on $[0,1/2]$.
-Stirling's estimate gives $\log_2 V=nh_2(\delta)-O_\delta(\log n)$.
-Now $c^{-1}=O(\sqrt n)$, so one of the at most $n$ even distance layers
-has the stated size. Finally $\ell(\delta)>0$ by strict concavity:
-$\delta$ is the convex combination of $1/2$ and
-$\delta/(2(1-\delta))$ with weights $\delta$ and $1-\delta$.
+The right side is asymptotic to \(cMV^2/2^n\) under the occupancy
+assumption. Some feasible summand is at least a polynomial fraction of
+\(MV^2/2^n\). By the binomial entropy estimate,
+\(K_i\le 2^{nf_p(i/n)}\), while \(\log_2V=nh_2(p)-O(\log n)\).
+Substitution of \eqref{eq:info} proves the first claim.
+
+For the second claim, \(f_p(a)\) is decreasing on its feasible interval:
+its derivative in the interior is \(1+\frac12\log_2(v(1-v))\) for
+\(v=(p-a/2)/(1-a)\le 1/2\). Since \(p\le\delta\) and \(a\ge\delta\),
+\(f_p(a)\le f_\delta(\delta)\). Thus the same summand estimate gives the
+stated uniform lower bound. Strict concavity of entropy gives
+\(h_2(\delta)>\delta\,h_2(1/2)+(1-\delta)
+h_2(\delta/[2(1-\delta)])\).
 \end{proof}
-This condition constrains a putative code's actual pair distances.
-A large occupied distance layer alone does not violate minimum distance.
 
-At $\delta=1/4$, $\ell(1/4)\approx0.0737613$. The forced layer lies between $n/4$ and $3n/8+\sqrt n$. Its mean number of neighbours has exponential rate at least $\eta+\ell(1/4)$.
-\newpage
-\heading{15. Formal scope and remaining question}
-The Lean 4 source \texttt{BinaryGV.lean} uses the standard library. It covers the finite Gilbert bound, projection collisions, integer mask weights, a large projection fiber, and integer comparisons for 64 symbols. The last namespace specifies the exact weight spectrum and minimum distance of the elliptic example in Section 13. The proofs of the asymptotic results are given in this article.
+The exponent \(R-1+h_2(i/n)\) is the average-neighbor exponent
+for a uniform \(M\)-subset of the cube. The extra term in the first
+inequality retains information lost when all overlap coefficients are
+replaced by a worst-case estimate. The sphere method is classical
+\cite{kalailinial}; the form above isolates the rate-matched comparison.
 
-\textbf{Verification.} From the project directory, \texttt{make lean} runs the formal companion with the version specified in \texttt{lean-toolchain}. The target \texttt{make check} runs the exact RS comparisons and finite spectra from Sections 9 and 13 and the independent projection enumeration. The latter covers all 65,814 binary codes of lengths 0 through 4, 1,050,698 code--mask pairs and 329,070 weighted collision comparisons. The Python script accepts \texttt{--exact} to display rational first moments.
+\subsection{A forced three-word configuration}\label{sec:triangles}
+\begin{theorem}[Off-equilateral triples at \(\delta=1/4\)]
+If \(d(C)\ge \lceil n/4\rceil\) and \(R\ge 1-h_2(1/4)+\eta\) with
+fixed \(\eta>0\), then for all sufficiently large lengths there is an
+even \(i\in[n/4,3n/8+\sqrt n]\) such that at least
+\[
+ 2^{n(0.2923297+3\eta-o(1))}
+\]
+ordered triples \((x,y,z)\in C^3\) have
+\(\dist(x,y)=\dist(x,z)=i\) and \(|\dist(y,z)-i|>0.01n\).
+\end{theorem}
+\begin{proof}
+Choose \(i\) by Theorem~\ref{thm:occupied}; here
+\(\ell(1/4)\simeq 0.073761308\).
+For each \(x\), translate its \(L_x\) distance-\(i\) neighbors by \(x\)
+and form the real matrix \(Y\) whose rows are these weight-\(i\) words.
+The matrix \(A=2YY^{\mathsf T}/i-J\), with \(J\) all ones,
+has entries \(1-\dist(y,z)/i\), rank at most \(n+1\), unit diagonal,
+and entries of absolute value at most 1. Pairs inside the window
+\(|\dist(y,z)-i|\le 0.01n\) have entries of absolute value at most \(0.04\).
 
-The open upper bound appears as the proposition \texttt{AsymptoticGVTightness}. For rational $\delta=a/b$ and each integer $t\ge1$, it requires $(|C|V_n(d-1))^t\le 2^{tn+n}$ eventually for all separated codes, with $d=\lceil n\delta\rceil$. Taking logarithms, using the volume limit, and sending $t\to\infty$ gives the rational-distance bound. Monotonicity of $R_2$ and continuity of $h_2$ extend it to real distances from below. This proposition remains unproved.
+Take \(t=\lceil 0.0048n\rceil\). The entrywise power \(A^{\circ t}\)
+has rank at most \(D=\binom{n+t}{t}\): a decomposition of \(A\) into
+\(n+1\) rank-one terms yields at most \(D\) degree-\(t\) monomials
+\cite{alon}. The symmetric trace/Frobenius inequality
+\((\operatorname{tr} H)^2\le\operatorname{rank}(H)\|H\|_F^2\)
+then bounds the number of outlier ordered pairs below by
+\(L_x^2/D-L_x-L_x^2(0.04)^{2t}\).
+Since \(D(0.04)^{2t}\le[e(1/3+0.0016)]^t=o(1)\), summing and using
+\(\sum_x L_x^2\ge MB_i^2\) gives at least \(MB_i^2/(4D)\) outliers for
+large \(n\); here \(B_i/D\to\infty\).
+Stirling gives \(\lim n^{-1}\log_2 D\simeq 0.043914729\).
+Combining the exponents gives the stated lower bound.
+\end{proof}
 
-A factor polynomial in $n$ contributes only $O(\log n/n)$ to rate, including the finite-length improvement for linear codes in \cite{linear}. The alphabet-42 result \cite{fortytwo} and the low-rate leading coefficient for a binary AG construction \cite{oneinner} concern different regimes. A binary counterexample still requires a fixed positive rate gain at one fixed distance along unbounded lengths.
+\subsection{A comparison family of genuine codes}\label{sec:comparison}
+\begin{theorem}[Triple counts below GV]
+Along lengths divisible by 64, there are binary linear codes of
+dimension \(\lfloor0.18n\rfloor\), nonzero weights in
+\([n/4,\lfloor0.85n\rfloor]\), and at least
+\(2^{n(0.4488680-o(1))}\) ordered triples of the single type
+\((3n/8,3n/8,15n/32)\).
+\end{theorem}
+\begin{proof}
+Choose ordered pairs \((u,v)\) of coordinate type
+\((25,15,15,9)/64\) in the order \(00,10,01,11\).
+This is the product type with each bit of mean \(3/8\), so its pair
+count has exponent \(2h_2(3/8)\). The two words and their sum
+have weights \(3n/8,3n/8,15n/32\), respectively.
+For a uniform \(k\)-dimensional subspace, the probability of containing
+their span is \((2^k-1)(2^k-2)/[(2^n-1)(2^n-2)]\).
+Conditional on this event, each word outside the span has inclusion
+probability \((2^{k-2}-1)/(2^{n-2}-1)\le2^{k-n}\).
+The number of words with forbidden weights
+is at most \(2^{n(h_2(1/4)+o(1))}\). Thus the conditional probability
+of an allowed subspace is \(1-o(1)\), uniformly over the fixed type,
+since \(0.18+h_2(1/4)<1\). Average the rooted pair count with the
+indicator of an allowed subspace and multiply by \(2^k\) to count all
+translations. The exponent is \(3(0.18)-2+2h_2(3/8)\).
+\end{proof}
 
-\newpage
-\heading{Appendix. Exact and simultaneous projection optima}
+For a reproducible finite instance, the 11 generators in
+\texttt{sphere\_moment\_check.py} give 2,048 distinct length-64 words
+with nonzero weights 19 through 48. There are 33 words of weight 24
+and 278 ordered pairs in that layer at distance 30. Translating at
+every codeword gives exactly \(569{,}344\) triples of type \((24,24,30)\).
+The asymptotic comparison rules out a single rate- and layer-independent
+cap small enough to contradict the preceding triple lower bound
+arbitrarily close to GV. A bound conditional on the actual center
+layer or spectrum remains possible.
+
+\subsection{Fixed-order sphere moments}\label{sec:moments}
+Fix \(t\ge2\) independent of \(n\), and denote
+\((z)_t=z(z-1)\cdots(z-t+1)\). A uniform \(M\)-subset of the cube assigns
+inclusion weight \((M)_t/(2^n)_t\) to each ordered \(t\)-tuple of
+distinct words. Truncate that weight to zero whenever a pair distance
+is outside \([\delta n,u n]\). This defines separate formal weights at
+each order; no joint probability law on codes is asserted.
+
+\begin{theorem}[Preservation of the fixed-order exponent]
+For \(r=\lfloor\rho n\rfloor\), put \(V=\binom nr\). If
+\(\delta<2\rho(1-\rho)<u\) with fixed positive margins,
+the truncated factorial sphere count is
+\[
+ \frac{(V)_t(M)_t}{(2^n)_t}\bigl(1-O_t(e^{-cn})\bigr)
+\]
+for some \(c>0\). When \(R+h_2(\rho)>1\) with fixed positive margin,
+its leading exponent is the same as that of the elementary
+occupancy lower bound \((\lfloor MV/2^n\rfloor)_t\).
+\end{theorem}
+\begin{proof}
+The ratio to the untruncated count is the probability that \(t\)
+distinct uniform sphere words pass every pair test. For two uniform
+sphere words chosen independently, their distance is twice \(r\)
+minus twice the overlap of their length-\(r\) supports. The
+hypergeometric overlap concentrates exponentially around \(r^2/n\)
+at deviations proportional to \(n\), by the binomial entropy
+estimate and strict concavity. A union bound over the fixed
+\(\binom t2\) pairs, followed by conditioning on distinct words
+(an event of probability \(1-O_t(1/V)\)), gives the result.
+For a real code, the mean sphere occupancy over ambient centers
+is \(MV/2^n\). The sequence \(L\mapsto(L)_t\) is discretely convex
+on nonnegative integers, with first differences \(t(L)_{t-1}\).
+Its piecewise-linear interpolation gives the lower bound by Jensen.
+Both expressions have exponent \(t[R+h_2(\rho)-1]\) when the mean
+grows exponentially.
+\end{proof}
+
+For \(\delta=1/4\) and \(u=0.85\), every fixed \(\rho\le1/4\)
+with \(h_2(\rho)>1-R\) meets the distance-margin condition when
+\(1-h_2(1/4)<R<1-h_2((1-\sqrt{1/2})/2)\simeq0.399124\).
+Hence comparing separate fixed-order sphere counts only at their
+leading exponents cannot detect the removal of forbidden distances
+in this range. Exact cross-order marginal identities, positive
+semidefinite constraints, and growing orders are outside the theorem.
+
+\subsection{A degree-two obstruction to the flat surrogate}\label{sec:positivity}
+The fixed-order exponent calculation is not a feasibility result, even
+at order two. Here is an exact test of the flat truncation. Let
+\(V_n(s)=\sum_{j=0}^s\binom nj\), and permit nonzero weights
+\(d,\ldots,n-r'-1\), with disjoint excluded balls and
+\(0\le r'\le(n-2)/2\). Give the origin weight \(1\), each allowed
+word weight \(b\), and all other words weight zero.
+Either \(b=(M-1)/(2^n-1)\) is the unnormalized random weight or
+\(b=(M-1)/A\), where \(A=2^n-V_n(d-1)-V_n(r')\), normalizes the
+total mass to \(M\).
+
+\begin{theorem}[Failure of Walsh positivity]
+For the character \(\chi(z)=(-1)^{z_1+z_2}\), the flat surrogate
+has Walsh sum \(1-b(S_{d-1}+S_{r'})\), where
+\(S_s=\binom{n-2}{s}-\binom{n-2}{s-1}\).
+For \(d/n\to\delta\) with fixed \(0<\delta<1/2\) and fixed rate gain above
+\(1-h_2(\delta)\), this sum is negative for both choices of \(b\)
+at large lengths.
+\end{theorem}
+\begin{proof}
+The weight-by-weight character sum is generated by
+\((1-X)^2(1+X)^{n-2}\). Summing to weight \(s\) takes the
+coefficient of \(X^s\) after division by \(1-X\), giving \(S_s\).
+The character is unchanged under complementation, so the
+opposite ball contributes \(S_{r'}\). Its sum over the entire
+cube is zero. The allowed nonzero weights therefore contribute
+\(-b(S_{d-1}+S_{r'})\), with a separate contribution 1 at zero.
+For \(0<\delta<1/2\), the consecutive-binomial ratio gives
+\(S_{d-1}=2^{n(h_2(\delta)+o(1))}\), with positive sign, while
+\(S_{r'}\ge0\). Since \(b\ge(M-1)/2^n\), a fixed gain above GV
+makes \(b(S_{d-1}+S_{r'})>1\) eventually.
+\end{proof}
+
+For any genuine code, the unaveraged normalized difference
+autocorrelation has Walsh sum
+\(M^{-1}|\sum_{x\in C}\chi(x)|^2\) at \(\chi\), and coordinate
+averaging preserves nonnegativity. This is a classical Delsarte
+constraint \cite{schrijver}. At \(n=64,d=16,r'=9\), the normalized
+flat surrogate passes this degree-two test up to \(M=288{,}269\)
+and fails at the next integer. This threshold concerns only the
+surrogate. It is not an upper bound on \(A_2(64,16)\).
+
+\section{Conclusion and reproducibility}\label{sec:conclusion}
+The results constrain three possible routes to the binary GV
+converse. Product-distance and random-basis arguments control
+specific guarantees and ensembles. Exact simultaneous projection
+balance is completely classified, but it does not by itself
+control minimum distance at a fixed asymptotic rate.
+The distance-layer and triple theorems hold for every hypothetical
+above-GV code. A rate-blind triple cap is incompatible with genuine
+below-GV codes, and leading fixed-order sphere exponents alone
+do not detect the deletion of forbidden distances. The next
+question is whether positivity and consistent joint distance
+marginals can turn the rate-matched layer excess into a contradiction.
+The unrestricted upper bound \(R_2(\delta)\le1-h_2(\delta)\)
+remains open.
+
+\textbf{Reproduction.}
+From the project root, \texttt{make check} runs the finite spectra,
+projection computations, and sphere checks. Run \texttt{make simultaneous}
+for the projection results, including an independent recursive
+comparison of all balanced subsets in dimensions 1 through 7.
+Run \texttt{make sphere-moments} for the length-64 triangle fixture,
+sphere overlap identities, and the exact Walsh threshold of the
+flat surrogate. Add \texttt{--exact} to \texttt{GVWeightSpectrum.py}
+to display rational first moments. Use \texttt{make paper} to
+rebuild this PDF.
+
+\textbf{Formal companion.}
+The Lean 4 source \texttt{BinaryGV.lean} covers the finite
+Gilbert bound, projection collisions under integer mask weights,
+a projection-fiber bound, integer comparisons for 64 symbols,
+and the weight spectrum and minimum distance of a finite
+elliptic example. The toolchain version is pinned by
+\texttt{lean-toolchain}; run \texttt{make lean}.
+The later classification and spectrum theorems are proved in
+this paper. They are not additional Lean theorems.
+For rational \(\delta=a/b\), the open proposition
+\texttt{AsymptoticGVTightness} requires
+\((|C|V_n(d-1))^t\le2^{tn+n}\) eventually for each integer \(t\ge1\),
+where \(d=\lceil n\delta\rceil\). Taking logarithms and then sending
+\(t\) to infinity yields the rational-distance converse; monotonicity
+and continuity extend it to real distances. The proposition is
+stated, not proved, in the companion.
+
+A polynomial improvement in code size changes the rate only by
+\(O(\log n/n)\), including the finite-length linear-code result
+in \cite{linear}. Improvements at alphabet size 42
+\cite{fortytwo} and low-rate binary AG asymptotics \cite{oneinner}
+address different regimes. Refuting the binary fixed-distance
+conjecture still requires a fixed positive rate gain at one fixed
+distance along unbounded lengths.
+
+\appendix
+\section{Exact and simultaneous projection balance}
 Here we refine the lower bound in Lemma~\ref{lem:collision}. Let $X,Y$ be independent draws from an equally weighted list of $N$ binary $m$-bit words, with repetitions allowed. Independently omit each coordinate with probability $z$. Put $A=(1+z)/2$, $B=(1-z)/2$, and let
 \[
  b_T=\E(-1)^{\sum_{i\in T}X_i},\qquad T\subseteq[m].
@@ -866,6 +1104,124 @@ For each mask size $s$, sum the ordered collision counts over all masks of that 
 \textbf{Reproduction and scope.}
 The standard-library script \texttt{projection\_optimality.py}, run by \texttt{make simultaneous}, enumerates 3,876 four-word multisets and all 65,535 nonempty four-cube subsets. It independently checks the simultaneous collision minima and verifies that the 16 solutions of size five are exactly the coordinate flips of $C_\star$. These refinements have paper proofs and an executable finite check. They are not additional Lean theorems and do not establish the asymptotic GV converse.
 
+\subsection{Classification for arbitrary list size}\label{sec:classification}
+Call a list balanced on all projections if, on each coordinate mask,
+the counts over all projected words differ by at most one.
+Equivalently, every face of a fixed dimension (specified by fixing
+the other coordinates) has a count equal to the floor or ceiling of
+its proportional share of the list.
+
+\begin{theorem}[All sizes and all reduced shapes]\label{thm:all-shapes}
+Let \(N\) be the size of a binary list of length \(m\).
+For \(m\le3\) every \(N\) permits a list balanced on all projections.
+For \(m\ge4\), set \(h=2^{m-1}\), let \(r\) be the remainder of \(N\)
+modulo \(2^m\), and put \(s=\min(r,2^m-r)\).
+Such a list exists exactly for
+\[
+ s\in\{0,1,2,\lfloor 2h/3\rfloor,\lceil 2h/3\rceil,h-1,h\},
+\]
+with the additional size \(h-2\) when \(m\) is even. After subtracting
+a common multiplicity, taking a complement as needed to reach size
+\(s\), and flipping coordinates, every solution is one of:
+an empty set, a singleton, an antipodal pair; a parity class with
+zero, one, or (for even \(m\)) two antipodal omissions; or a full
+class of weights modulo 3.
+\end{theorem}
+
+\begin{proof}
+The full projection forces all multiplicities to differ by at most
+one. Subtracting their common minimum leaves a set; adding back an
+equal multiplicity preserves balance. Complementation likewise
+preserves balance. We therefore work with subsets of size \(s\le h\).
+
+The small sets in the list of shapes have the required counts.
+A parity class has constant count \(2^{d-1}\) on every
+\(d\)-face with \(d\ge1\). Removing one word, or two antipodal
+words in the same parity class, decreases the count on any proper
+face by at most one. Two words in a parity class are antipodal
+only if \(m\) is even.
+For the modulo-3 classes, if \(a_j(d)\) counts the \(d\)-bit words
+with weight \(j\) modulo 3, then
+\(a_j(d+1)=a_j(d)+a_{j-1}(d)=2^d-a_{j+1}(d)\).
+The three counts differ by at most one by induction from \(d=0\).
+Fixing coordinates selects a residue on the free coordinates.
+The full-cube class sizes include both floor and ceiling of \(2^m/3\).
+When \(m\le3\), the sparse sets and parity constructions already
+cover all reduced sizes.
+
+For necessity, deleting one coordinate gives an injective projection,
+since \(s\le h\), and its image remains balanced on all projections.
+The two slices with that coordinate fixed inherit balance and
+have sizes \(\lfloor s/2\rfloor,\lceil s/2\rceil\). The slice balance
+follows because any two equally dimensional faces in the slice
+have counts differing by at most one. Thus these two sizes and the
+deletion size \(s\) must all be admissible in dimension \(m-1\).
+In dimension four, \(s=3\) is impossible: the three pairwise distances
+would be at least 3, whereas each coordinate contributes at most
+2 to their sum. For \(s=4\) each column is balanced and each pair of
+columns realizes all four patterns, requiring four orthogonal sign
+columns in the three-dimensional space perpendicular to the constant
+column. This leaves the stated four-dimensional candidates.
+
+The recurrence in dimension five leaves \(0,1,2,10,11,14,15,16\).
+For higher dimensions write \(g=h/2\). The lower-dimensional deletion
+test leaves the small candidates \(0,1,2\), the two candidates near
+\(h/3\), the candidates between \(g-2\) and \(g+2\), the two candidates
+near \(2h/3\), and \(h-2,h-1,h\); this list contains the possibilities
+from either parity. For \(h\ge32\), the ceilings of the halves of
+candidates near \(h/3\) and between \(g-2\) and \(g+2\) are strictly
+between 2 and \(\lfloor h/3\rfloor\). They fail the lower-dimensional
+slice test. This proves the asserted necessary size list except for
+excluding \(h-2\) at odd \(m\).
+
+For sizes \(h-2,h-1,h\) with \(m\ge4\), the set is independent in the
+cube, every square contains a selected point, and every three-face
+contains at least three selected points, by the floor and ceiling
+conditions. All selected points have the same parity. Otherwise choose
+an odd-distance pair at minimum odd distance \(d\). Independence gives
+\(d\ge3\). For \(d\ge5\), choose three differing coordinates; form the
+square obtained from the first point by flipping one and allowing the
+other two to vary. Its selected point has distance 1, 2, or 3 from
+the first point. If this distance is odd there is a shorter odd pair
+with the first point. If it is 2 there is a shorter odd pair with the
+second point, at distance \(d-2\). For \(d=3\), the points are antipodes
+of a three-face, and independence excludes its other six vertices.
+This contradicts the three-face count. The same-parity conclusion
+follows. If two points were omitted, balance on the single-coordinate
+masks forces them to be antipodal. This excludes odd \(m\) and
+classifies every near-half configuration. At size 2, injectivity on
+every nonempty mask directly forces antipodality.
+
+It remains to classify the two near-third sizes. Each four-face
+inherits balance and has five or six points. The five-point case is
+the star already proved above, a weight-1 class modulo 3 after flips.
+The six-point case is a parity class minus antipodes. Flipping the
+omissions to \(0000,1111\) leaves exactly the weight-2 class.
+Thus every four-face has an equation with coefficients in
+\(\{-1,1\}\) and a phase modulo 3 on its free coordinates.
+The induced equation on each three-face is unique up to negating all
+coefficients and the phase. Indeed, by orientation and flips its
+solution set is either \(\{000,111\}\) or the three unit vectors.
+In the first case the sum of the three signs must vanish modulo 3;
+in the second, all three signs must equal the phase modulo 3. In
+either case the signs all agree in the normalized coordinates.
+
+For any pair of coordinate directions the relative sign is independent
+of the three-face containing them. Such faces are connected by
+changing the third free direction or flipping a fixed coordinate;
+each step puts both faces in one four-face. On a three-face the
+three relative signs are consistent, so these pairwise signs define
+one global choice of signs up to global negation. Orient each local
+equation to match that choice. On adding the contribution of the
+fixed coordinates to the local phase, the resulting global phase is
+constant on three-faces in a common four-face. The graph of all
+three-faces with those adjacencies is connected: one can change the
+free set one direction at a time and flip one fixed bit at a time.
+The phase is therefore global, and the selected points form exactly
+one complete signed residue class. Flips convert signed coefficients
+to positive ones while shifting the residue.
+\end{proof}
+
 \begin{thebibliography}{99}\small
 \bibitem{current} O. Alrabiah and V. Guruswami. Binary code rate bounds via classical--quantum channels. Preprint, 2026. \href{https://arxiv.org/abs/2608.09347}{arXiv:2608.09347}.
 \bibitem{constrained} K. Goyal and H. M. Kiah. Evaluating the Gilbert--Varshamov bound for constrained systems. \emph{Entropy} 26 (2024), 346. \href{https://doi.org/10.3390/e26040346}{doi:10.3390/e26040346}.
@@ -879,5 +1235,7 @@ The standard-library script \texttt{projection\_optimality.py}, run by \texttt{m
 \bibitem{mdsspectrum} M. El-Khamy and R. J. McEliece. The partition weight enumerator of MDS codes and its applications. IEEE International Symposium on Information Theory, 2005. \href{https://arxiv.org/abs/cs/0505054}{arXiv:cs/0505054}.
 \bibitem{kalailinial} G. Kalai and N. Linial. On the distance distribution of codes. \emph{IEEE Transactions on Information Theory} 41 (1995), 1467--1472. \href{https://doi.org/10.1109/18.412711}{doi:10.1109/18.412711}.
 \bibitem{bush} K. A. Bush. Orthogonal arrays of index unity. \emph{Annals of Mathematical Statistics} 23 (1952), 426--434. \href{https://doi.org/10.1214/aoms/1177729387}{doi:10.1214/aoms/1177729387}.
+\bibitem{alon} N. Alon. Perturbed identity matrices have high rank: proof and applications. \emph{Combinatorics, Probability and Computing} 18 (2009), 3--15. \href{https://doi.org/10.1017/S0963548307008917}{doi:10.1017/S0963548307008917}.
+\bibitem{schrijver} A. Schrijver. New code upper bounds from the Terwilliger algebra and semidefinite programming. \emph{IEEE Transactions on Information Theory} 51 (2005), 2859--2866. \href{https://ir.cwi.nl/pub/14098}{Author copy}.
 \end{thebibliography}
 \end{document}

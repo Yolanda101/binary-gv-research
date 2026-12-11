@@ -1,12 +1,12 @@
 # Binary GV converse: three-point and sphere-moment benchmarks
 
-Research update, 11 December 2026. The unrestricted binary Gilbert–Varshamov (GV) converse remains open. This note records a necessary condition for a hypothetical above-GV code, a counterexample to one proposed counting strategy, and the scope of a random-model comparison.
+Research update, 11 December 2026. The [full English paper](../01-binary-gv/paper/Binary-GV-Research-Note.pdf) extends this note with a degree-two Walsh positivity test. The unrestricted binary Gilbert–Varshamov (GV) converse remains open. This note records a necessary condition for a hypothetical above-GV code, a counterexample to one proposed counting strategy, and the scope of a random-model comparison.
 
 **中文摘要。** 在最小相对距离 \(1/4\) 时，假设码率超过 GV 值，可以强制出现指数多个偏离等边的三元组。但一个真实的低于 GV 的 64 位线性码已有 569,344 个指定类型的三元组；仅靠统一压低总数无法完成逆证。保留距离层的精确球面权重，可以把相对随机基准的指数差写成互信息。任意固定阶的球面矩在指数尺度上仍需配合跨阶一致性等额外约束。
 
 ## 1. A necessary three-point condition
 
-Let \(C\subseteq\{0,1\}^n\) have size \(M\), minimum distance at least \(n/4\) and rate \(R=(\log_2 M)/n\). Write \(B_i\) for the average number of neighbors at distance \(i\). Let \(R\ge 1-h_2(1/4)+\eta\) for a fixed \(\eta>0\); all asymptotics below are as \(n\to\infty\). The occupied-layer theorem in [Section 14](../01-binary-gv/paper/Binary-GV-Research-Note.tex#L768) supplies an even \(i\in[n/4,3n/8+O(\sqrt n)]\) with \(B_i\ge 2^{n(\eta+0.0737613-o(1))}\).
+Let \(C\subseteq\{0,1\}^n\) have size \(M\), minimum distance at least \(n/4\) and rate \(R=(\log_2 M)/n\). Write \(B_i\) for the average number of neighbors at distance \(i\). Let \(R\ge 1-h_2(1/4)+\eta\) for a fixed \(\eta>0\); all asymptotics below are as \(n\to\infty\). The occupied-layer theorem in [Section 14](../01-binary-gv/paper/Binary-GV-Research-Note.tex) supplies an even \(i\in[n/4,3n/8+O(\sqrt n)]\) with \(B_i\ge 2^{n(\eta+0.0737613-o(1))}\).
 
 For a center \(x\), translate its \(L_x\) neighbors at distance \(i\) to weight-\(i\) binary vectors. On this set the symmetric matrix \(A_{yz}=1-d(y,z)/i\) has rank at most \(n+1\), since \(A=2YY^{\mathsf T}/i-J\), where the rows of \(Y\) are the translated vectors and \(J\) is all ones. Its diagonal is 1 and all entries have absolute value at most 1. If \(|d(y,z)-i|\le0.01n\), the entry has absolute value at most 0.04. The entrywise \(t\)-th power for \(t=\lceil0.0048n\rceil\) has rank at most \(D=\binom{n+t}{t}\), by the rank-one monomial expansion. The trace/Frobenius inequality bounds the number of ordered off-diagonal outliers below by \(L_x^2/D-L_x-L_x^2(0.04)^{2t}\). Here \(D(0.04)^{2t}\le 1/2\) eventually and \(\lim n^{-1}\log_2 D=0.04391473\). On summing over \(x\) and using Jensen's inequality for \(L_x^2\), the number of ordered triples with \(d(x,y)=d(x,z)=i\) and \(|d(y,z)-i|>0.01n\) is at least \(MB_i^2/(4D)\) for large \(n\). Its lower exponent is \(0.2923297+3\eta-o(1)\) (the numerical constant is rounded down).
 

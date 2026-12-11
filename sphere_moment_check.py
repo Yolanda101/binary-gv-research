@@ -47,6 +47,19 @@ def check_sphere():
     print("Length 12: exact sphere overlaps match the hypergeometric distance count.")
 
 
+def check_flat_walsh():
+    n, d, r = 64, 16, 9
+    volume = lambda s: sum(comb(n, k) for k in range(s + 1))
+    char = lambda s: comb(n - 2, s) - comb(n - 2, s - 1)
+    allowed = 2**n - volume(d - 1) - volume(r)
+    penalty = char(d - 1) + char(r)
+    assert (allowed, penalty) == (18_446_519_317_524_730_014, 63_990_671_062_670)
+    accepted = 1 + allowed // penalty
+    assert accepted == 288_269 and (accepted - 1) * penalty <= allowed < accepted * penalty
+    print("Degree-two Walsh positivity: flat normalized threshold 288,269 (not a code bound).")
+
+
 if __name__ == "__main__":
     check_fixture()
     check_sphere()
+    check_flat_walsh()

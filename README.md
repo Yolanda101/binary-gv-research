@@ -4,6 +4,8 @@ Does the largest asymptotic rate of a binary code with fixed relative distance $
 
 [Download the complete research package](Binary-GV-Research.zip)
 
+**Full English paper (11 December 2026):** [Projection Collisions and Distance Spectra in the Binary Gilbert–Varshamov Problem](01-binary-gv/paper/Binary-GV-Research-Note.pdf). The revised manuscript combines the full concatenation and random-ensemble proofs, the classification of simultaneously balanced lists, and the distance-layer, three-point, and Walsh-positivity results.
+
 ## Results to reproduce
 
 | Binary length | Dimension | Minimum binary distance | Evidence |
@@ -16,7 +18,7 @@ For linear MDS outer codes over fields of size $q=2^m$, with $m,N\to\infty$, $N\
 
 ## Simultaneous projection optima / 所有坐标投影同时最优
 
-The new appendix in the [research note](01-binary-gv/paper/Binary-GV-Research-Note.pdf) gives the exact Walsh-square expansion for the weighted collision bound. The five four-bit words **1000, 0100, 0010, 0001, 1111** attain the individual collision minimum on every coordinate mask. This solution is unique up to coordinate flips and permutations. Four four-bit words cannot do this; for a fair mask their sharp optimum is 7/16.
+Appendix A of the [research note](01-binary-gv/paper/Binary-GV-Research-Note.pdf) gives the exact Walsh-square expansion for the weighted collision bound. It classifies all reduced balanced lists in dimension four and higher. The five four-bit words **1000, 0100, 0010, 0001, 1111** attain the individual collision minimum on every coordinate mask. This solution is unique up to coordinate flips and permutations. Four four-bit words cannot do this; for a fair mask their sharp optimum is 7/16.
 
 附录给出 Walsh 精确分解、四比特五词构造及其唯一性，并说明为什么四词不能同时取等。运行 `make simultaneous` 可用纯整数穷举复算。这是有限结果，不解决渐近 GV 逆命题；附录的新结果尚未写入 Lean。
 
