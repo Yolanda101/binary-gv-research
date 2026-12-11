@@ -4,9 +4,9 @@ LATEXMK ?= latexmk
 CXXFLAGS ?= -O2
 
 .DEFAULT_GOAL := check
-.PHONY: check spectrum projection simultaneous lean paper
+.PHONY: check spectrum projection simultaneous sphere-moments lean paper
 
-check: spectrum projection simultaneous
+check: spectrum projection simultaneous sphere-moments
 
 spectrum:
 	mkdir -p build
@@ -29,3 +29,6 @@ lean:
 paper:
 	mkdir -p build/paper
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -outdir=build/paper 01-binary-gv/paper/Binary-GV-Research-Note.tex
+
+sphere-moments:
+	$(PYTHON) -I -S sphere_moment_check.py
