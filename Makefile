@@ -4,9 +4,9 @@ LATEXMK ?= latexmk
 CXXFLAGS ?= -O2
 
 .DEFAULT_GOAL := check
-.PHONY: check spectrum projection lean paper
+.PHONY: check spectrum projection simultaneous lean paper
 
-check: spectrum projection
+check: spectrum projection simultaneous
 
 spectrum:
 	mkdir -p build
@@ -19,6 +19,9 @@ projection: build/projection_check
 build/projection_check: projection_check.cpp
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) -std=c++20 -UNDEBUG $< -o $@
+
+simultaneous:
+	$(PYTHON) -I -S projection_optimality.py
 
 lean:
 	$(LEAN) BinaryGV.lean

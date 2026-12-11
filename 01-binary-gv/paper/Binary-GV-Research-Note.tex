@@ -820,6 +820,52 @@ The open upper bound appears as the proposition \texttt{AsymptoticGVTightness}. 
 
 A factor polynomial in $n$ contributes only $O(\log n/n)$ to rate, including the finite-length improvement for linear codes in \cite{linear}. The alphabet-42 result \cite{fortytwo} and the low-rate leading coefficient for a binary AG construction \cite{oneinner} concern different regimes. A binary counterexample still requires a fixed positive rate gain at one fixed distance along unbounded lengths.
 
+\newpage
+\heading{Appendix. Exact and simultaneous projection optima}
+Here we refine the lower bound in Lemma~\ref{lem:collision}. Let $X,Y$ be independent draws from an equally weighted list of $N$ binary $m$-bit words, with repetitions allowed. Independently omit each coordinate with probability $z$. Put $A=(1+z)/2$, $B=(1-z)/2$, and let
+\[
+ b_T=\E(-1)^{\sum_{i\in T}X_i},\qquad T\subseteq[m].
+\]
+The probability of a collision on the retained coordinates is
+\begin{equation}\label{eq:walsh-projection}
+ K(z)=\E z^{\dist(X,Y)}
+     = A^m+\sum_{\varnothing\ne T\subseteq[m]}A^{m-|T|}B^{|T|}b_T^2 .
+\end{equation}
+Indeed, a coordinate contributes $1$ if the two bits agree and $z$ otherwise. This is $A+B(-1)^{X_i+Y_i}$. Multiply these factors, expand, and use independence of $X,Y$ to obtain the squares. When $0\le z<1$, every displayed coefficient is positive, so equality with $A^m$ holds exactly when all nonempty parity biases vanish. By Walsh inversion this means the list law is uniform on the whole cube. To see inversion directly, take the expectation of
+$2^{-m}\prod_i(1+(-1)^{X_i+x_i})=\mathbf 1_{\{X=x\}}$.
+Dividing the excess by $A^m$ groups it into powers of $B/A$; the first nonzero power is the size of the smallest biased parity.
+
+\textbf{Exact minimum for one projection.}
+For a chosen set $S$ of $s$ coordinates, let $n_u$ be the sizes of its $2^s$ fibers, including empty fibers. The ordered collision count is $\sum_u n_u^2$. If two counts differ by at least two, moving one unit from the larger count to the smaller decreases the sum. Hence, writing $N=q2^s+r$, $0\le r<2^s$, the sharp count is $(2^s-r)q^2+r(q+1)^2$. It is attained exactly when the counts differ by at most one. A list attaining this bound for every $S$ minimizes expected collisions under \emph{every} mask distribution sampled independently of the words.
+
+\begin{theorem}[The unique five-word optimum in four coordinates]
+Up to flipping and permuting coordinates, the only five-word binary list of length four attaining the exact minimum for every projection is
+\[
+ C_\star=\{1000,0100,0010,0001,1111\}.
+\]
+For masks retaining $0,1,2,3,4$ coordinates, the per-mask collision counts are $25,13,7,5,5$, respectively. In particular $K(1/2)=9/25$.
+\end{theorem}
+\begin{proof}
+Each column of $C_\star$ has two ones. Every pair of columns has fiber sizes $2,1,1,1$. Any two distinct words differ in at least two positions, so projections retaining three or four coordinates are injective. These counts attain the exact per-mask minima.
+
+Conversely, for any optimum flip each column to give exactly two ones, and label those two rows by the endpoints of an edge. A pair of columns must realize all four patterns, so its two edges share exactly one endpoint. The four edges are distinct and pairwise intersecting. If two are $\{a,b\},\{a,c\}$ and a third avoids $a$, the third must be $\{b,c\}$. No distinct fourth edge can then meet all three. Thus all four edges share one endpoint. The common row is $1111$ and the other four rows are the unit vectors.
+\end{proof}
+
+\begin{theorem}[Power-of-two list sizes]
+For $N=2^k$ with $k\ge2$, simultaneous attainment is possible if and only if $m\le k+1$. At $m=k+1$ the list is a single-parity-check code, up to flipping and permuting coordinates.
+\end{theorem}
+\begin{proof}
+For $m\le k$, take every word the same number of times. For $m=k+1$, append the sum modulo two of $k$ free bits. Any $k$ selected columns give all $2^k$ patterns once. Smaller selections are therefore balanced and larger selections are injective.
+
+Conversely, when $m\ge k$, choose $k$ columns as free bits. For any additional column $f$, replacing free bit $i$ by $f$ must still give a bijection. Holding all other bits fixed shows that flipping bit $i$ must flip $f$. Along the edges of the free-bit cube this forces $f(x)=f(0)\oplus x_1\oplus\cdots\oplus x_k$. Two additional columns would be identical or complementary, so any $k$-column projection containing both would fail to be a bijection. This is the binary index-one orthogonal array obstruction \cite{bush}.
+\end{proof}
+
+\textbf{Sharp residual for four words in four coordinates.}
+For each mask size $s$, sum the ordered collision counts over all masks of that size. The componentwise minima for $s=0,1,2,3,4$ are $16,32,28,16,4$. The only nontrivial lower bound is $28$ for the six pairs. If all columns are balanced, their sign vectors lie in the three-dimensional subspace perpendicular to the all-ones vector. Some pair has nonzero inner product, and for balanced four-entry sign vectors that inner product must be $\pm4$. That pair has two fibers of size two, hence 8 collisions instead of 4. If some column is unbalanced, each of the three pairs involving it has at least 6 collisions: it cannot have all four fibers of size one, and the best remaining integer counts are $2,1,1,0$. Then the sum is at least 30. The list $(a,b,a\oplus b,a)$, with $(a,b)$ running over all four pairs, attains all the displayed minima. At $z=1/2$ this gives $K=7/16$, while minimizing each mask separately gives the unattainable relaxation $27/64$.
+
+\textbf{Reproduction and scope.}
+The standard-library script \texttt{projection\_optimality.py}, run by \texttt{make simultaneous}, enumerates 3,876 four-word multisets and all 65,535 nonempty four-cube subsets. It independently checks the simultaneous collision minima and verifies that the 16 solutions of size five are exactly the coordinate flips of $C_\star$. These refinements have paper proofs and an executable finite check. They are not additional Lean theorems and do not establish the asymptotic GV converse.
+
 \begin{thebibliography}{99}\small
 \bibitem{current} O. Alrabiah and V. Guruswami. Binary code rate bounds via classical--quantum channels. Preprint, 2026. \href{https://arxiv.org/abs/2608.09347}{arXiv:2608.09347}.
 \bibitem{constrained} K. Goyal and H. M. Kiah. Evaluating the Gilbert--Varshamov bound for constrained systems. \emph{Entropy} 26 (2024), 346. \href{https://doi.org/10.3390/e26040346}{doi:10.3390/e26040346}.
@@ -832,5 +878,6 @@ A factor polynomial in $n$ contributes only $O(\log n/n)$ to rate, including the
 \bibitem{retter} C. T. Retter. The average binary weight-enumerator for a class of generalized Reed--Solomon codes. \emph{IEEE Transactions on Information Theory} 37 (1991), 346--349. \href{https://doi.org/10.1109/18.75251}{doi:10.1109/18.75251}.
 \bibitem{mdsspectrum} M. El-Khamy and R. J. McEliece. The partition weight enumerator of MDS codes and its applications. IEEE International Symposium on Information Theory, 2005. \href{https://arxiv.org/abs/cs/0505054}{arXiv:cs/0505054}.
 \bibitem{kalailinial} G. Kalai and N. Linial. On the distance distribution of codes. \emph{IEEE Transactions on Information Theory} 41 (1995), 1467--1472. \href{https://doi.org/10.1109/18.412711}{doi:10.1109/18.412711}.
+\bibitem{bush} K. A. Bush. Orthogonal arrays of index unity. \emph{Annals of Mathematical Statistics} 23 (1952), 426--434. \href{https://doi.org/10.1214/aoms/1177729387}{doi:10.1214/aoms/1177729387}.
 \end{thebibliography}
 \end{document}

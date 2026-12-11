@@ -14,6 +14,12 @@ Does the largest asymptotic rate of a binary code with fixed relative distance $
 
 For linear MDS outer codes over fields of size $q=2^m$, with $m,N\to\infty$, $N\le q$, and $K/N\to R\in(0,1)$, the paper computes the asymptotic mean low-weight count under independent coordinate scaling. Under independent uniform binary bases, the count divided by its expectation converges in probability to one above GV. When $N=q$, the proportion of bases meeting a fixed distance at rates strictly above GV is exponentially small. These estimates leave the existence of exceptional codes open.
 
+## Simultaneous projection optima / 所有坐标投影同时最优
+
+The new appendix in the [research note](01-binary-gv/paper/Binary-GV-Research-Note.pdf) gives the exact Walsh-square expansion for the weighted collision bound. The five four-bit words **1000, 0100, 0010, 0001, 1111** attain the individual collision minimum on every coordinate mask. This solution is unique up to coordinate flips and permutations. Four four-bit words cannot do this; for a fair mask their sharp optimum is 7/16.
+
+附录给出 Walsh 精确分解、四比特五词构造及其唯一性，并说明为什么四词不能同时取等。运行 `make simultaneous` 可用纯整数穷举复算。这是有限结果，不解决渐近 GV 逆命题；附录的新结果尚未写入 Lean。
+
 ## Reproduction
 
 Run the commands from the repository root. The experiments use Make, Python 3.10 or later with the standard library, and a C++20 compiler.
